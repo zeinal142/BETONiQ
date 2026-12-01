@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="BETONIQ — dashboard penelitian dan prediksi kuat tekan beton berbasis machine learning dengan interval konformal 90% dan TreeSHAP.">
+  <meta property="og:title" content="BETONIQ — Concrete Compressive Strength Lab">
+  <meta property="og:description" content="Prediksi kuat tekan beton instan berbasis CatBoost, interval konformal 90%, kurva umur 1–90 hari, SHAP lokal, dan kalkulator takaran lapangan.">
+  <meta property="og:type" content="website">
+  <title>BETONIQ — Concrete Intelligence Laboratory</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menu aplikasi">
+      <div class="brand-lockup">
+        <div class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 12v16L20 37 5 28V12L20 3Z" stroke="currentColor" stroke-width="2.2"/><path d="m5 12 15 9 15-9M20 21v16M12.5 7.5l15 9" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <div><div class="brand-name">BETON<span>IQ</span><span class="brand-dot">.</span></div><div class="brand-sub">CONCRETE INTELLIGENCE</div></div>
+      </div>
+      <div class="sidebar-body">
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-row" aria-label="Navigasi penelitian">
+          <a href="#overview" class="nav-tab is-active" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.7"/><rect x="13" y="3" width="8" height="5" rx="1.7"/><rect x="13" y="10" width="8" height="11" rx="1.7"/><rect x="3" y="13" width="8" height="8" rx="1.7"/></svg><span>Dashboard</span><small>01</small></a>
+          <a href="#predict" class="nav-tab" data-view="predict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v7l-6 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M8 16h8"/></svg><span>Lab Prediksi</span><small>02</small></a>
+          <a href="#duplicates" class="nav-tab" data-view="duplicates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Studi Duplikat</span><small>03</small></a>
+          <a href="#methods" class="nav-tab" data-view="methods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l4 2M16 3h5v5"/></svg><span>Metode &amp; Data</span><small>04</small></a>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="nav-label sidebar-extra">SUMBER DAYA</div>
+        <a class="utility-link sidebar-extra" href="/docs" target="_blank" rel="noopener"><span>Dokumentasi API</span><span aria-hidden="true">↗</span></a>
+        <a class="utility-link sidebar-extra" href="#methods" data-jump-downloads><span>Dataset &amp; unduhan</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p>Built for better<br><strong>material decisions.</strong></p>
+        <small>Research workbench · v2.0</small>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumbs"><span class="crumb-muted">Laboratorium Material</span><span class="crumb-sep">/</span><strong id="current-page-name">Dashboard</strong></div>
+        <div class="top-actions"><span id="api-badge" class="pill" role="status"><span class="status-dot"></span>Memeriksa API...</span><span class="pill pill-run" id="run-badge">Run —</span><span class="avatar" aria-label="Laboratorium beton">BL</span></div>
+      </header>
+
+      <main id="main-content" class="content">
+        <div id="report-status" class="banner is-loading" role="status" aria-live="polite">Mengambil laporan eksperimen dari backend...</div>
+
+        <section id="view-overview" class="view-section is-active" aria-labelledby="heading-overview">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <div class="hero-eyebrow"><span class="hero-live"></span> MACHINE LEARNING · MATERIAL SCIENCE</div>
+              <h1 id="heading-overview">Keputusan material.<br><em>Lebih presisi.</em></h1>
+              <p>Eksplorasi performa model, evaluasi tanpa kebocoran grup, dan prediksi kuat tekan beton dalam satu laboratorium digital.</p>
+              <div class="hero-actions"><a class="btn btn-light" href="#predict">Mulai prediksi <span aria-hidden="true">↗</span></a><a class="hero-link" href="#methods">Pelajari metodologi <span aria-hidden="true">→</span></a></div>
+              <div class="hero-meta"><span><span class="tiny-dot"></span> Model dari FastAPI</span><span><span class="tiny-dot"></span> Interval konformal 90%</span></div>
+            </div>
+            <div class="hero-viz" aria-hidden="true">
+              <div class="hero-visual-grid"></div><div class="hero-viz-ring outer"></div><div class="hero-viz-ring inner"></div>
+              <div class="hero-viz-core"><span class="core-top">MODEL OUTPUT</span><span class="core-big">f(x)</span><span class="core-bottom">MPa / 28D</span></div>
+              <div class="orbit-tag orbit-1">CEMENT <b>●</b></div><div class="orbit-tag orbit-2">W/B RATIO <b>●</b></div><div class="orbit-tag orbit-3">CURING AGE <b>●</b></div>
+            </div>
+          </div>
+          <div class="section-heading spacious"><div><div class="eyebrow">RESEARCH PERFORMANCE</div><h2>Ringkasan performa</h2><p>Angka diperoleh langsung dari laporan eksperimen, bukan data tampilan statis.</p></div><span class="soft-tag" id="winner-tag">Menunggu data model</span></div>
+          <div class="metric-strip" id="overview-metrics" aria-label="Metrik utama"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+          <div class="dashboard-grid">
+            <article class="panel model-panel"><div class="panel-head"><div><p class="section-kicker">MODEL BENCHMARK</p><h3>Komparasi algoritma</h3><p>RMSE cross-validation · semakin rendah semakin baik</p></div><span class="panel-badge">10 kandidat</span></div><div id="selection-chart" class="chart-box" role="img" aria-label="Perbandingan RMSE model kandidat"></div></article>
+            <article class="panel scatter-panel"><div class="panel-head"><div><p class="section-kicker">PREDICTION ACCURACY</p><h3>Aktual vs prediksi</h3><p>200 sampel holdout · garis diagonal = ideal</p></div><span class="panel-badge">Holdout</span></div><div class="chart-controls"><label for="scatter-filter">Kelompok umur</label><select id="scatter-filter"><option value="all">Semua umur</option><option value="1–7">1–7 hari</option><option value="8–28">8–28 hari</option><option value="29–90">29–90 hari</option><option value="91–365">91–365 hari</option></select></div><div id="scatter-chart" class="chart-box square-chart" role="img" aria-label="Grafik aktual vs prediksi model"></div><div class="chart-foot">● Titik pengujian <span>┄ Garis prediksi ideal</span></div></article>
+            <article class="panel audit-panel"><div class="panel-head"><div><p class="section-kicker">DATA INTEGRITY</p><h3>Audit dataset</h3><p>Deteksi sampel duplikat dan kualitas data</p></div><span class="panel-badge">UCI Concrete</span></div><div id="audit-cards" class="mini-grid"></div></article>
+            <article class="panel explain-panel"><div class="panel-head"><div><p class="section-kicker">INTERPRETABILITY</p><h3>Faktor paling berpengaruh</h3><p>Permutation importance pada model pemenang</p></div><span class="panel-badge">Explainable AI</span></div><div class="chart-toggle" role="group" aria-label="Metode analisis fitur"><button type="button" class="is-active" data-importance="permutation" aria-pressed="true">Permutation</button><button type="button" data-importance="shap" aria-pressed="false">TreeSHAP</button></div><div id="importance-chart" class="chart-box" role="img" aria-label="Kepentingan fitur pada model"></div><p id="shap-note" class="fine-print"></p></article>
+          </div>
+          <article class="panel full-table"><div class="panel-head"><div><p class="section-kicker">EXPERIMENT RECORD</p><h3>Hasil seleksi 10 model</h3><p>Seleksi menggunakan RMSE CV pada training split; bukan metrik holdout.</p></div></div><div class="table-wrap"><table class="data-table" id="selection-table"><thead><tr><th>Algoritma</th><th>CV RMSE</th><th>SD RMSE</th><th>CV MAE</th><th>CV R²</th></tr></thead><tbody></tbody></table></div></article>
+        </section>
+
+        <section id="view-predict" class="view-section" aria-labelledby="heading-predict" hidden>
+          <div class="page-heading"><div><div class="eyebrow">MATERIAL DESIGN WORKBENCH</div><h1 id="heading-predict">Laboratorium prediksi<span class="dot-accent">.</span></h1><p>Susun komposisi beton, analisis rasio air, dan perkirakan kuat tekan dengan model aktif.</p></div><span class="page-icon" aria-hidden="true">↗</span></div>
+          <div class="predict-grid">
+            <article class="panel form-panel"><div class="panel-head"><div><p class="section-kicker">01 / INPUT MIX DESIGN</p><h3>Parameter campuran</h3><p>Takaran per 1 m³ beton, kecuali umur perawatan.</p></div><span class="panel-badge">8 parameter</span></div>
+              <div class="preset-row"><span class="preset-label">PILIH PRESET</span><div class="preset-buttons"><button type="button" class="preset is-selected" id="fill-example" data-preset="standar">Standar</button><button type="button" class="preset" data-preset="tinggi">Mutu tinggi</button><button type="button" class="preset" data-preset="fly_ash">Fly Ash</button><button type="button" class="preset" data-preset="dini">Umur dini</button></div><p class="fine-print">Preset hanya contoh simulasi, bukan resep standar mutu tersertifikasi.</p></div>
+              <form id="predict-form" novalidate>
+                <div class="form-section-title"><span class="step-bubble">A</span><span>Material pengikat <small>Binder materials</small></span></div>
+                <div class="field-grid">
+                  <div class="field"><label for="cement">Semen Portland <small>kg/m³</small></label><div class="input-wrap"><input id="cement" name="cement" type="number" step="any" min="0.000001" required value="350"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="cement">—</span></div></div>
+                  <div class="field"><label for="slag">Blast Furnace Slag <small>kg/m³</small></label><div class="input-wrap"><input id="slag" name="slag" type="number" step="any" min="0" required value="100"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="slag">—</span></div></div>
+                  <div class="field"><label for="fly_ash">Fly Ash <small>kg/m³</small></label><div class="input-wrap"><input id="fly_ash" name="fly_ash" type="number" step="any" min="0" required value="0"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="fly_ash">—</span></div></div>
+                  <div class="field"><label for="water">Air <small>kg/m³</small></label><div class="input-wrap"><input id="water" name="water" type="number" step="any" min="0.000001" required value="180"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="water">—</span></div></div>
+                </div>
+                <div class="form-section-title"><span class="step-bubble">B</span><span>Agregat &amp; aditif <small>Aggregate &amp; additives</small></span></div>
+                <div class="field-grid">
+                  <div class="field"><label for="superplasticizer">Superplasticizer <small>kg/m³</small></label><div class="input-wrap"><input id="superplasticizer" name="superplasticizer" type="number" step="any" min="0" required value="6"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="superplasticizer">—</span></div></div>
+                  <div class="field"><label for="coarse_agg">Agregat Kasar <small>kg/m³</small></label><div class="input-wrap"><input id="coarse_agg" name="coarse_agg" type="number" step="any" min="0" required value="970"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="coarse_agg">—</span></div></div>
+                  <div class="field"><label for="fine_agg">Agregat Halus <small>kg/m³</small></label><div class="input-wrap"><input id="fine_agg" name="fine_agg" type="number" step="any" min="0" required value="770"><span>kg/m³</span></div><div class="field-help">Data latih: <span data-range="fine_agg">—</span></div></div>
+                  <div class="field"><label for="age">Umur Perawatan <small>hari</small></label><div class="input-wrap"><input id="age" name="age" type="number" step="1" min="1" max="365" required value="28"><span>hari</span></div><div class="field-help">Rentang valid: 1–365 hari</div></div>
+                </div>
+                <div class="ratio-preview">
+                  <span><small>WATER / BINDER</small><strong id="live-wb">0.400</strong></span>
+                  <span><small>WATER / CEMENT</small><strong id="live-wc">0.514</strong></span>
+                  <span><small>DENSITAS MIX</small><strong id="live-density">2376 kg/m³</strong></span>
+                  <span class="ratio-caption">Rasio &amp; kepadatan dihitung langsung dari parameter input.</span>
+                </div>
+                <div class="target-grade-row">
+                  <div class="field">
+                    <label for="target-grade">Target mutu rencana <small>SNI / K-xxx (opsional)</small></label>
+                    <select id="target-grade" name="target_grade">
+                      <option value="">Tanpa target mutu</option>
+                      <option value="18.7">K-225 (≈ 18.7 MPa)</option>
+                      <option value="20.8">K-250 (≈ 20.8 MPa)</option>
+                      <option value="24.9">K-300 (≈ 24.9 MPa)</option>
+                      <option value="29.1">K-350 (≈ 29.1 MPa)</option>
+                      <option value="33.2">K-400 (≈ 33.2 MPa)</option>
+                      <option value="37.4">K-450 (≈ 37.4 MPa)</option>
+                      <option value="41.5">K-500 (≈ 41.5 MPa)</option>
+                      <option value="25">SNI fc' 25 MPa</option>
+                      <option value="30">SNI fc' 30 MPa</option>
+                      <option value="35">SNI fc' 35 MPa</option>
+                      <option value="40">SNI fc' 40 MPa</option>
+                      <option value="custom">Custom MPa...</option>
+                    </select>
+                  </div>
+                  <div class="field" id="target-custom-wrap" hidden>
+                    <label for="target-mpa-custom">Target kustom <small>MPa</small></label>
+                    <div class="input-wrap"><input id="target-mpa-custom" type="number" step="0.1" min="1" max="150" placeholder="mis. 32.5"><span>MPa</span></div>
+                  </div>
+                </div>
+                <div id="form-validation" class="form-validation" role="status" aria-live="polite"></div>
+                <div class="form-action-row">
+                  <button id="predict-submit" class="btn btn-primary submit-button" type="submit"><span>Jalankan prediksi</span><span aria-hidden="true">→</span></button>
+                  <button id="copy-share-link" class="btn btn-quiet" type="button">Salin link</button>
+                </div>
+              </form>
+            </article>
+
+            <div class="result-column">
+              <article class="panel result-panel"><div class="result-head"><span class="section-kicker">02 / MODEL INFERENCE</span><span class="live-mini"><span></span>LIVE API</span></div><h3>Hasil estimasi</h3><p class="muted-copy">Model akan menghitung kuat tekan, interval konformal, kurva umur, dan atribut SHAP lokal setelah Anda mengirim parameter.</p>
+                <div id="predict-status" class="banner" role="status" aria-live="polite">Siap menghitung. Semua variabel wajib diisi.</div>
+                <div id="result-idle" class="result-idle"><div class="idle-orb" aria-hidden="true">↗</div><strong>Belum ada hasil prediksi</strong><p>Hasil akan ditampilkan di sini setelah proses inferensi selesai.</p></div>
+                <div id="single-result" hidden>
+                  <div class="prediction-primary"><div class="prediction-label">ESTIMASI KUAT TEKAN</div><div class="prediction-number"><strong id="pred-point">—</strong><span>MPa</span></div><div id="pred-domain-label" class="prediction-domain">Memeriksa domain...</div></div>
+                  <div class="interval-block"><div class="split-title"><span>INTERVAL PREDIKSI KONFORMAL 90%</span><span class="info-mark" title="Interval prediksi konformal marginal, tidak menjamin cakupan pada setiap sampel">ⓘ</span></div><div class="interval-track"><span id="interval-fill"></span><i id="interval-marker"></i></div><strong id="pred-interval">—</strong><p>Split conformal: rentang kalibrasi, bukan jaminan kekuatan aktual setiap beton.</p></div>
+                  <div id="pred-grade-box" class="grade-box" hidden></div>
+                  <div class="prediction-subgrid"><div><span>W/B RATIO</span><strong id="pred-wb">—</strong><small id="pred-wb-badge">Rasio air/pengikat</small></div><div><span>W/C RATIO</span><strong id="pred-wc">—</strong><small>Rasio air/semen</small></div><div><span>MODEL AKTIF</span><strong id="pred-model">—</strong><small>Inference engine</small></div></div>
+                  <ul id="pred-warnings" class="warning-list" aria-label="Peringatan domain"></ul>
+                  <div class="result-actions">
+                    <button type="button" class="btn btn-quiet btn-small" id="save-scenario">+ Simpan ke komparasi</button>
+                    <button type="button" class="btn btn-quiet btn-small" id="print-lab-sheet">⎙ Cetak Lab Sheet</button>
+                  </div>
+                  <div id="action-feedback" class="fine-print" role="status" aria-live="polite"></div>
+                </div>
+              </article>
+              <article class="insight-note"><span aria-hidden="true">ⓘ</span><div><strong>Catatan untuk pengguna laboratorium</strong><p>Prediksi ini merupakan estimasi berbasis data UCI. Bukan pengganti uji tekan silinder/kubus atau sertifikasi struktur, terutama bila komposisi berada di luar sebaran data latih.</p></div></article>
+            </div>
+          </div>
+
+          <div id="analysis-panels" class="two-col analysis-panels" hidden>
+            <article class="panel">
+              <div class="panel-head">
+                <div><p class="section-kicker">02B / MULTI-AGE STRENGTH CURVE</p><h3>Kurva perkembangan kuat tekan</h3><p>Proyeksi 1–90 hari beserta pita ketidakpastian konformal 90% pada komposisi yang sama</p></div>
+                <span class="panel-badge">1–90 hari</span>
+              </div>
+              <div id="age-curve-chart" class="chart-box" role="img" aria-label="Kurva perkembangan kuat tekan beton terhadap umur"></div>
+              <div id="age-milestones" class="milestone-strip"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div><p class="section-kicker">02C / LOCAL EXPLAINABLE AI</p><h3>Kontribusi parameter (TreeSHAP lokal)</h3><p>Dorongan positif (+) dan penahan negatif (−) tiap variabel untuk campuran ini</p></div>
+                <span class="panel-badge">Per sampel</span>
+              </div>
+              <div id="local-shap-chart" class="chart-box" role="img" aria-label="Atribusi SHAP lokal per fitur untuk campuran saat ini"></div>
+              <p id="local-shap-summary" class="fine-print"></p>
+            </article>
+          </div>
+
+          <article id="mix-calculator-panel" class="panel batch-panel">
+            <div class="panel-head">
+              <div><p class="section-kicker">03 / YIELD &amp; FIELD BATCHING</p><h3>Cek kepadatan &amp; kalkulator takaran adukan</h3><p>Konversi resep 1 m³ menjadi takaran riil sesuai volume pengecoran atau cetakan uji.</p></div>
+              <span class="panel-badge" id="density-badge">Normal</span>
+            </div>
+            <div class="calc-controls">
+              <div class="field calc-vol-field">
+                <label for="batch-volume">Volume adukan <small>m³</small></label>
+                <div class="input-wrap"><input id="batch-volume" type="number" step="0.001" min="0.001" max="1000" value="1"><span>m³</span></div>
+              </div>
+              <div class="field calc-bag-field">
+                <label for="bag-size-select">Kemasan semen</label>
+                <select id="bag-size-select">
+                  <option value="50">Sak 50 kg</option>
+                  <option value="40">Sak 40 kg</option>
+                </select>
+              </div>
+              <div class="calc-presets" role="group" aria-label="Shortcut volume adukan">
+                <button type="button" class="preset is-selected" data-volume="1">1 m³</button>
+                <button type="button" class="preset" data-volume="0.5">0.5 m³</button>
+                <button type="button" class="preset" data-volume="0.0318">6 Silinder 15×30</button>
+                <button type="button" class="preset" data-volume="0.0203">6 Kubus 15×15</button>
+              </div>
+            </div>
+            <div id="mix-density-banner" class="banner" role="status">Memeriksa kepadatan campuran 1 m³...</div>
+            <div id="batch-calc-grid" class="batch-calc-grid"></div>
+          </article>
+
+          <article id="scenario-panel" class="panel batch-panel">
+            <div class="panel-head">
+              <div><p class="section-kicker">04 / SCENARIO COMPARISON &amp; HISTORY</p><h3>Riwayat lokal &amp; komparasi campuran</h3><p>Tersimpan di browser Anda; centang hingga 3 skenario untuk dibandingkan berdampingan.</p></div>
+              <div class="button-group">
+                <button type="button" class="btn btn-quiet" id="seed-compare">Contoh A vs B</button>
+                <button type="button" class="btn btn-quiet" id="clear-history">Hapus riwayat</button>
+              </div>
+            </div>
+            <div id="history-list" class="history-list"><p class="fine-print">Belum ada riwayat tersimpan. Jalankan prediksi atau klik "Contoh A vs B".</p></div>
+            <div id="compare-table-wrap" class="table-wrap compare-table-wrap" hidden>
+              <table id="compare-table" class="data-table">
+                <thead><tr><th>Skenario</th><th>Semen</th><th>Slag/FA</th><th>Air</th><th>W/B</th><th>Umur</th><th>Prediksi</th><th>Interval 90%</th><th>Δ vs #1</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel batch-panel"><div class="panel-head"><div><p class="section-kicker">05 / BATCH PROCESSING</p><h3>Prediksi massal menggunakan CSV</h3><p>Unggah hingga 500 baris; hasil disajikan sebagai tabel dan dapat diekspor.</p></div><div class="button-group"><button type="button" class="btn btn-quiet" id="download-template">↓ Template CSV</button><button type="button" class="btn btn-primary btn-small" id="download-batch" disabled>↓ Unduh hasil</button></div></div>
+            <label class="dropzone" id="csv-dropzone" for="csv-file"><span class="drop-icon">⇪</span><strong>Tarik file CSV ke sini atau klik untuk memilih</strong><span>8 kolom wajib · hingga 500 baris · .csv</span><input id="csv-file" type="file" accept=".csv,text/csv"></label>
+            <div id="batch-status" class="banner" role="status" aria-live="polite">Belum ada berkas CSV yang diproses.</div>
+            <div id="batch-table-wrap" class="table-wrap batch-table-wrap" hidden><table id="batch-table" class="data-table"><thead><tr><th>No</th><th>Cement</th><th>Slag</th><th>Fly Ash</th><th>Water</th><th>SP</th><th>Coarse</th><th>Fine</th><th>Age</th><th>W/B</th><th>Prediksi</th><th>Interval 90%</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+          </article>
+        </section>
+
+        <section id="view-duplicates" class="view-section" aria-labelledby="heading-duplicates" hidden>
+          <div class="page-heading"><div><div class="eyebrow">EXPERIMENTAL VALIDITY</div><h1 id="heading-duplicates">Studi duplikat<span class="dot-accent">.</span></h1><p>Menguji dampak perlakuan data berulang terhadap keandalan model, bukan sekadar membuang baris.</p></div><span class="page-icon" aria-hidden="true">≋</span></div>
+          <div class="science-banner"><span class="science-icon">◇</span><div><strong>Kenapa perlu analisis duplikat?</strong><p>Komposisi yang sama bisa muncul berulang pada dataset. Pemisahan berbasis grup komposisi dan umur membantu mencegah kemiripan baris yang menyebabkan evaluasi terlalu optimistis.</p></div></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><p class="section-kicker">PAIRED EVALUATION</p><h3>RMSE per rezim perlakuan</h3><p>Perbandingan 50 fold berpasangan pada Gradient Boosting</p></div></div><div id="paired-chart" class="chart-box" role="img" aria-label="RMSE rezim pembersihan duplikat"></div></article><article class="panel"><div class="panel-head"><div><p class="section-kicker">RESEARCH INTERPRETATION</p><h3>Memahami perubahan performa</h3></div></div><div class="explain-steps"><div><span>01</span><div><strong>Raw data</strong><p>Baris asli tanpa penggabungan duplikat.</p></div></div><div><span>02</span><div><strong>Exact deduplication</strong><p>Menghapus baris yang identik secara penuh.</p></div></div><div><span>03</span><div><strong>Feature consolidation</strong><p>Mengelompokkan fitur identik dan merangkum target untuk analisis sensitivitas.</p></div></div></div><p class="note-quiet">Signifikansi harus dibaca bersama interval kepercayaan dan koreksi Holm; selisih kecil tidak otomatis berarti ada perbaikan yang terbukti.</p></article></div>
+          <article class="panel"><div class="panel-head"><div><p class="section-kicker">PAIRED STATISTICAL TEST</p><h3>Perbandingan metrik &amp; signifikansi</h3><p>Selisih relatif terhadap baseline mentah, CI terkoreksi, dan p-value Holm.</p></div></div><div class="table-wrap"><table id="paired-table" class="data-table"><thead><tr><th>Rezim</th><th>N Latih</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Δ RMSE</th><th>CI Δ RMSE</th><th>p-Holm</th></tr></thead><tbody></tbody></table></div></article>
+        </section>
+
+        <section id="view-methods" class="view-section" aria-labelledby="heading-methods" hidden>
+          <div class="page-heading"><div><div class="eyebrow">MODEL TRANSPARENCY</div><h1 id="heading-methods">Metode &amp; data<span class="dot-accent">.</span></h1><p>Transparansi protokol evaluasi, analisis umur, batasan penelitian, dan artefak pendukung.</p></div><span class="page-icon" aria-hidden="true">◎</span></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><p class="section-kicker">CURING STRENGTH</p><h3>Analisis galat berdasarkan umur</h3><p>MAE dan RMSE per kelompok umur sampel uji</p></div></div><div id="age-chart" class="chart-box" role="img" aria-label="Perbandingan MAE dan RMSE berdasarkan kelompok umur"></div></article><article class="panel"><div class="panel-head"><div><p class="section-kicker">EVALUATION PROTOCOL</p><h3>Parameter eksperimen</h3><p>Group-aware split dan penilaian holdout independen</p></div></div><dl class="protocol-list" id="protocol-list"></dl><p class="note-quiet" id="protocol-summary">Memuat protokol dari API...</p></article></div>
+          <article class="panel"><div class="panel-head"><div><p class="section-kicker">AGE REGIMES</p><h3>Detail metrik menurut umur beton</h3><p>Interval MAE bootstrap dan cakupan konformal empiris.</p></div></div><div class="table-wrap"><table id="age-table" class="data-table"><thead><tr><th>Umur (hari)</th><th>N</th><th>MAE</th><th>CI MAE</th><th>RMSE</th><th>Bias</th><th>Cakupan 90%</th></tr></thead><tbody></tbody></table></div></article>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><p class="section-kicker">TRANSPARENCY</p><h3>Batasan dan kehati-hatian</h3></div></div><ul class="clean-list" id="limitations-list"></ul></article><article class="panel" id="downloads-panel"><div class="panel-head"><div><p class="section-kicker">RESEARCH ARTIFACTS</p><h3>Unduh hasil eksperimen</h3><p>File CSV tersedia melalui endpoint backend.</p></div><span class="panel-badge" id="downloads-count">— berkas</span></div><div id="downloads-list" class="download-stack"></div></article></div>
+          <article class="panel"><div class="panel-head"><div><p class="section-kicker">REFERENCES</p><h3>Literatur dan sumber dataset</h3></div></div><ol class="reference-list" id="references-list"></ol></article>
+        </section>
+
+        <footer class="site-footer"><span>© BETONIQ · Machine Learning for Concrete Research</span><span id="footer-model">Sumber data: FastAPI inference engine</span></footer>
+        <span id="report-title" hidden>Prediksi Kuat Tekan Beton</span>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

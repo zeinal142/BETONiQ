@@ -1,0 +1,99 @@
+{
+  "winner": "CatBoost",
+  "selection": [
+    {
+      "model": "CatBoost",
+      "mae_mean": 3.0049990461771534,
+      "rmse_mean": 4.3766554479070505,
+      "r2_mean": 0.9283225839018098,
+      "rmse_std": 0.3994883506086713
+    },
+    {
+      "model": "XGBoost + Optuna",
+      "mae_mean": 3.082941729007231,
+      "rmse_mean": 4.420517563209935,
+      "r2_mean": 0.9272024166536902,
+      "rmse_std": 0.2436810969945187
+    },
+    {
+      "model": "XGBoost",
+      "mae_mean": 3.0884641175456844,
+      "rmse_mean": 4.42416941540711,
+      "r2_mean": 0.9266934762418495,
+      "rmse_std": 0.3250570757489647
+    },
+    {
+      "model": "CatBoost + Optuna",
+      "mae_mean": 3.163254007448047,
+      "rmse_mean": 4.5059668240166575,
+      "r2_mean": 0.9242592191783892,
+      "rmse_std": 0.3959207536462498
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae_mean": 3.1377971278197907,
+      "rmse_mean": 4.51893816794991,
+      "r2_mean": 0.9235371248717914,
+      "rmse_std": 0.3443140006335902
+    },
+    {
+      "model": "LightGBM",
+      "mae_mean": 3.105002740404597,
+      "rmse_mean": 4.532508789141277,
+      "r2_mean": 0.9231154746919525,
+      "rmse_std": 0.4627117913781593
+    },
+    {
+      "model": "Random Forest",
+      "mae_mean": 3.9042666658164764,
+      "rmse_mean": 5.405584358489068,
+      "r2_mean": 0.8907932070614655,
+      "rmse_std": 0.2614266368066548
+    },
+    {
+      "model": "SVR",
+      "mae_mean": 3.840242377309246,
+      "rmse_mean": 5.5414764120872935,
+      "r2_mean": 0.8852976617798163,
+      "rmse_std": 0.6043954761020488
+    },
+    {
+      "model": "Ridge",
+      "mae_mean": 5.512632170551503,
+      "rmse_mean": 7.032208418221335,
+      "r2_mean": 0.8173841150015969,
+      "rmse_std": 0.7266384430451248
+    },
+    {
+      "model": "Dummy mean",
+      "mae_mean": 13.39046693224247,
+      "rmse_mean": 16.54192735747941,
+      "r2_mean": -0.004472415200717528,
+      "rmse_std": 0.9819506526339937
+    }
+  ],
+  "params": {
+    "CatBoost": {
+      "params": {
+        "learning_rate": 0.07276927149421672,
+        "iterations": 500,
+        "depth": 4,
+        "l2_leaf_reg": 1.6432378919707622
+      },
+      "cv_rmse": 4.5059668240166575,
+      "trials": 12
+    },
+    "XGBoost": {
+      "params": {
+        "learning_rate": 0.06652801978791024,
+        "n_estimators": 400,
+        "max_depth": 4,
+        "subsample": 0.8573450991017149,
+        "reg_lambda": 0.1238513729886093
+      },
+      "cv_rmse": 4.420517563209935,
+      "trials": 12
+    }
+  },
+  "seed": 42
+}

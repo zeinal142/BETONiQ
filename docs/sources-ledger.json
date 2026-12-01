@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+      "title": "Yeh, I.-C. (1998). Concrete Compressive Strength Dataset (UCI Machine Learning Repository ID 165)",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Number of instances 1030 Number of Attributes 9 Attribute breakdown 8 quantitative input variables, and 1 quantitative output variable Missing Attribute Values None",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://doi.org/10.17798/bitlisfen.1816694",
+      "title": "Gürfidan, R., & Erten, K. M. (2026). Prediction and Analysis of Concrete Compressive Strength by Machine Learning Methods. Bitlis Eren Üniversitesi Fen Bilimleri Dergisi, 15(2), 669-685",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Prior to model training, the dataset consisting of 1030 samples was randomly divided into training and testing subsets. Specifically, 824 samples (80%) were used for model training and hyperparameter optimization, while the remaining 206 samples (20%) were reserved as an independent test set for final performance evaluation.",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "Both error analyses reveal that the CatBoost model produces higher errors at low values of age and W/B ratio than at higher values, whereas it makes more reliable predictions for mature samples and moderate W/B ratios.",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://doi.org/10.1007/s44290-024-00022-w",
+      "title": "Loureiro, A. A. B., & Stefani, R. (2024). Comparing the performance of machine learning models for predicting the compressive strength of concrete. Discover Civil Engineering, 1(1), 19",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Data were divided into training and test sets in an 8:2 ratio.",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "Our findings showed that including more independent variables significantly improves the results (Table 3), regardless of the ML algorithm used.",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://rekayasainfrastruktur.unwir.ac.id/index.php/jri/article/download/228/190/930",
+      "title": "Abriantoro, A. P., & Khana, J. R. (2023). Optimasi Mix Design Beton Melalui Teknologi Machine Learning. Jurnal Rekayasa Infrastruktur, 9(2), 95-106",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Hasil evaluasi menunjukkan bahwa Random Forest Regressor memiliki performa yang terbaik dibandingkan dengan empat algoritma yang telah dibahas sebelumnya.",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://doi.org/10.3390/infrastructures10020026",
+      "title": "Nikoopayan Tak, M. S., Feng, Y., & Mahgoub, M. (2025). Advanced Machine Learning Techniques for Predicting Concrete Compressive Strength. Infrastructures, 10(2), 26",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "Duplicate entries were identified using the duplicated() function, which revealed 25 duplicate rows. These duplicates were removed to ensure data quality, reducing the dataset to 1005 unique observations.",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "Significant outliers were found in variables such as age, and these outliers were removed from the dataset to improve model accuracy and generalizability. After outlier removal, the final dataset consisted of 911 observations.",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://doi.org/10.30737/ukarst.v8i1.5532",
+      "title": "Airlangga, G. (2024). Comparison of Predictive Modeling Concrete Compressive Strength with Machine Learning Approaches. UKaRsT, 8(1), 32-41",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "XGBoost emerged as the front-runner, demonstrating an exemplary average R-squared value of 0.9178, which suggests a high predictive capability.",
+          "added": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://doi.org/10.36080/idealis.v9i2.3848",
+      "title": "Fakhruddin, M. A., Winarno, S., & Kardianawati, A. (2026). Machine Learning Prediction of Concrete Compressive Strength: Model Comparison, CatBoost Optimization, and SHAP Interpretation. IDEALIS, 9(2), 393-406",
+      "accessed": "2026-11-09",
+      "quotes": [
+        {
+          "text": "An initial exploratory analysis identified 25 duplicate records, where all input features and the target variable were identical.",
+          "added": "2026-11-09"
+        },
+        {
+          "text": "An inspection identified 9 groups (20 rows) of identical mix composition with differing compressive strength; unlike the 25 exact duplicates removed above, these were retained since a differing target rules out simple data-entry duplication and most plausibly reflects normal specimen-to-specimen variability in replicate strength testing.",
+          "added": "2026-11-09"
+        }
+      ]
+    }
+  ]
+}

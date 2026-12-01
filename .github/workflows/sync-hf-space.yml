@@ -1,0 +1,28 @@
+name: Sync to Hugging Face Spaces
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync-to-hub:
+    runs-on: ubuntu-latest
+    # Jalankan sinkronisasi otomatis hanya jika secret HF_TOKEN & variable HF_SPACE_REPO sudah diisi di GitHub repo Settings.
+    if: ${{ vars.HF_SPACE_REPO != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+        run: |
+          set +x
+          if [[ ! "${HF_SPACE_REPO}" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+            echo "Invalid HF_SPACE_REPO format"
+            exit 1
+          fi
+          git -c "http.https://huggingface.co/.extraheader=AUTHORIZATION: basic $(printf 'hf:%s' "${HF_TOKEN}" | base64 -w0)" push --force "https://huggingface.co/spaces/${HF_SPACE_REPO}" HEAD:main

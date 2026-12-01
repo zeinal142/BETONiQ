@@ -1,0 +1,1823 @@
+{
+  "title": "Prediksi Kuat Tekan Beton: Pengaruh Pembersihan Data Duplikat dan Analisis Galat Berdasarkan Umur Beton",
+  "run_id": "20261109T161828Z",
+  "audit": {
+    "n_total": 1030,
+    "n_exact_duplicates": 25,
+    "n_unique_exact": 1005,
+    "n_feature_duplicates": 34,
+    "n_unique_features": 996,
+    "n_conflicting_feature_groups": 9,
+    "max_target_span_mpa": 32.998321360000006,
+    "missing_values": 0,
+    "age_min": 1,
+    "age_max": 365
+  },
+  "protocol": {
+    "description": "Split kelompok X 64/16/20; seleksi 5-fold CV train; studi duplikat 10x5 CV fixed Gradient Boosting.",
+    "seed": 42,
+    "train_n": 642,
+    "raw_train_n": 655,
+    "calibration_n": 163,
+    "test_n": 200,
+    "train_groups": 636,
+    "calibration_groups": 160,
+    "test_groups": 200,
+    "cv_folds": 5,
+    "cv_repeats": 10,
+    "group_overlap": 0,
+    "limitations": [
+      "Satu dataset UCI; belum divalidasi pada material lokal.",
+      "Kelompok ditentukan oleh delapan fitur termasuk umur. Resep sama pada umur berbeda dapat melintasi split; bukan bukti generalisasi ke resep sepenuhnya baru.",
+      "CI/uji t CV memakai koreksi Nadeau–Bengio dan Holm dua perbandingan, tetap aproksimasi. Bukan LMM dan bukan reproduksi penuh referensi 6.",
+      "CV seleksi/tuning bersifat internal dan dapat optimistis; hanya holdout final untuk estimasi performa.",
+      "Konsolidasi median mengubah target pelatihan, hanya sensitivitas; pengukuran berbeda tetap ada di evaluasi.",
+      "Tidak ada penghapusan outlier umur. Prediksi bukan pengganti uji tekan atau sertifikasi struktur."
+    ]
+  },
+  "selection": [
+    {
+      "model": "CatBoost",
+      "mae_mean": 3.0049990461771534,
+      "rmse_mean": 4.3766554479070505,
+      "r2_mean": 0.9283225839018098,
+      "rmse_std": 0.3994883506086713
+    },
+    {
+      "model": "XGBoost + Optuna",
+      "mae_mean": 3.082941729007231,
+      "rmse_mean": 4.420517563209935,
+      "r2_mean": 0.9272024166536902,
+      "rmse_std": 0.2436810969945187
+    },
+    {
+      "model": "XGBoost",
+      "mae_mean": 3.0884641175456844,
+      "rmse_mean": 4.42416941540711,
+      "r2_mean": 0.9266934762418495,
+      "rmse_std": 0.3250570757489647
+    },
+    {
+      "model": "CatBoost + Optuna",
+      "mae_mean": 3.163254007448047,
+      "rmse_mean": 4.5059668240166575,
+      "r2_mean": 0.9242592191783892,
+      "rmse_std": 0.3959207536462498
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae_mean": 3.1377971278197907,
+      "rmse_mean": 4.51893816794991,
+      "r2_mean": 0.9235371248717914,
+      "rmse_std": 0.3443140006335902
+    },
+    {
+      "model": "LightGBM",
+      "mae_mean": 3.105002740404597,
+      "rmse_mean": 4.532508789141277,
+      "r2_mean": 0.9231154746919525,
+      "rmse_std": 0.4627117913781593
+    },
+    {
+      "model": "Random Forest",
+      "mae_mean": 3.9042666658164764,
+      "rmse_mean": 5.405584358489068,
+      "r2_mean": 0.8907932070614655,
+      "rmse_std": 0.2614266368066548
+    },
+    {
+      "model": "SVR",
+      "mae_mean": 3.840242377309246,
+      "rmse_mean": 5.5414764120872935,
+      "r2_mean": 0.8852976617798163,
+      "rmse_std": 0.6043954761020488
+    },
+    {
+      "model": "Ridge",
+      "mae_mean": 5.512632170551503,
+      "rmse_mean": 7.032208418221335,
+      "r2_mean": 0.8173841150015969,
+      "rmse_std": 0.7266384430451248
+    },
+    {
+      "model": "Dummy mean",
+      "mae_mean": 13.39046693224247,
+      "rmse_mean": 16.54192735747941,
+      "r2_mean": -0.004472415200717528,
+      "rmse_std": 0.9819506526339937
+    }
+  ],
+  "winner": "CatBoost",
+  "test_metrics": {
+    "mae": 2.6085515619815887,
+    "rmse": 3.5306975436097567,
+    "r2": 0.947947637949476
+  },
+  "conformal": {
+    "level": 0.9,
+    "q": 5.856436616859902,
+    "coverage_test": 0.9,
+    "coverage_test_groups": 0.9,
+    "n_calibration": 160,
+    "calibration_rows": 163,
+    "unit": "max_absolute_residual_per_X_group",
+    "note": "Nominal 90% di bawah exchangeability kelompok; bukan jaminan untuk umur atau campuran tertentu, khususnya OOD."
+  },
+  "paired": [
+    {
+      "regime": "raw",
+      "n_train_mean": 524.0,
+      "rmse_mean": 4.563793601746705,
+      "mae_mean": 3.203770524401242,
+      "r2_mean": 0.9220808718717644,
+      "delta_rmse_vs_raw": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "p_uncorrected": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "regime": "exact_dedup",
+      "n_train_mean": 513.6,
+      "rmse_mean": 4.574116226509829,
+      "mae_mean": 3.212655928714992,
+      "r2_mean": 0.9218238359408713,
+      "delta_rmse_vs_raw": 0.010322624763122797,
+      "ci_low": -0.10989333008418264,
+      "ci_high": 0.13053857961042825,
+      "p_uncorrected": 0.8637105176342096,
+      "p_holm": 1.0
+    },
+    {
+      "regime": "feature_consolidated",
+      "n_train_mean": 508.8,
+      "rmse_mean": 4.54099616983769,
+      "mae_mean": 3.192329503390541,
+      "r2_mean": 0.9229154634203043,
+      "delta_rmse_vs_raw": -0.022797431909014572,
+      "ci_low": -0.13142473102339833,
+      "ci_high": 0.0858298672053692,
+      "p_uncorrected": 0.6750548369935426,
+      "p_holm": 1.0
+    }
+  ],
+  "paired_holdout": [
+    {
+      "regime": "raw",
+      "n_train": 655,
+      "mae": 2.665884237214411,
+      "rmse": 3.6126384382955834,
+      "r2": 0.9455035254620192
+    },
+    {
+      "regime": "exact_dedup",
+      "n_train": 642,
+      "mae": 2.6085515619815887,
+      "rmse": 3.5306975436097567,
+      "r2": 0.947947637949476
+    },
+    {
+      "regime": "feature_consolidated",
+      "n_train": 636,
+      "mae": 2.6417189363144473,
+      "rmse": 3.5464201644441475,
+      "r2": 0.9474830148784001
+    }
+  ],
+  "holdout_models": [
+    {
+      "model": "Dummy mean",
+      "mae": 12.777543643033205,
+      "rmse": 15.495623227579506,
+      "r2": -0.0026226401628259843
+    },
+    {
+      "model": "Ridge",
+      "mae": 4.940223773669903,
+      "rmse": 6.353067997609129,
+      "r2": 0.8314664308042776
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae": 3.102240199473604,
+      "rmse": 4.175240617132097,
+      "r2": 0.927208205078462
+    },
+    {
+      "model": "Random Forest",
+      "mae": 3.256549656451331,
+      "rmse": 4.64028253341663,
+      "r2": 0.9100899457689738
+    },
+    {
+      "model": "SVR",
+      "mae": 3.178339777653164,
+      "rmse": 4.531123739755834,
+      "r2": 0.9142703094960711
+    },
+    {
+      "model": "CatBoost",
+      "mae": 2.6085515619815887,
+      "rmse": 3.5306975436097567,
+      "r2": 0.947947637949476
+    },
+    {
+      "model": "XGBoost",
+      "mae": 3.0277916420898054,
+      "rmse": 3.976512025102254,
+      "r2": 0.9339726281100179
+    },
+    {
+      "model": "LightGBM",
+      "mae": 2.9895722734214756,
+      "rmse": 4.111659821603456,
+      "r2": 0.9294082800968847
+    },
+    {
+      "model": "CatBoost + Optuna",
+      "mae": 2.805379843311253,
+      "rmse": 3.723256554049416,
+      "r2": 0.942115093468784
+    },
+    {
+      "model": "XGBoost + Optuna",
+      "mae": 2.995844127521052,
+      "rmse": 3.9781745649598648,
+      "r2": 0.9339174058024821
+    }
+  ],
+  "age_metrics": [
+    {
+      "group": "1–7",
+      "n": 52,
+      "n_groups": 52,
+      "mae": 2.640466795948628,
+      "rmse": 3.569478706682443,
+      "bias": 0.4923669432186284,
+      "mae_ci_low": 2.0383245131882544,
+      "mae_ci_high": 3.342446904767401,
+      "coverage": 0.9230769230769231
+    },
+    {
+      "group": "8–28",
+      "n": 94,
+      "n_groups": 94,
+      "mae": 2.90870617705053,
+      "rmse": 3.88902973874059,
+      "bias": 0.5047523142122468,
+      "mae_ci_low": 2.4021737980030498,
+      "mae_ci_high": 3.4520165094235025,
+      "coverage": 0.851063829787234
+    },
+    {
+      "group": "29–90",
+      "n": 29,
+      "n_groups": 29,
+      "mae": 2.3148434610677677,
+      "rmse": 3.0466984117257194,
+      "bias": 0.9394502813111003,
+      "mae_ci_low": 1.6323521934796101,
+      "mae_ci_high": 3.0931148893392613,
+      "coverage": 0.9310344827586207
+    },
+    {
+      "group": "91–365",
+      "n": 25,
+      "n_groups": 25,
+      "mae": 1.754287919730958,
+      "rmse": 2.3641241791931327,
+      "bias": -0.6339207175862159,
+      "mae_ci_low": 1.1720250067827394,
+      "mae_ci_high": 2.4103400480460895,
+      "coverage": 1.0
+    }
+  ],
+  "scatter": [
+    {
+      "actual": 44.296075096,
+      "predicted": 43.14415968567896,
+      "age": 360,
+      "group": "91–365"
+    },
+    {
+      "actual": 43.698299404,
+      "predicted": 42.45659487231534,
+      "age": 365,
+      "group": "91–365"
+    },
+    {
+      "actual": 42.32693164,
+      "predicted": 47.28743543518224,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 42.620648416,
+      "predicted": 42.90985885356938,
+      "age": 180,
+      "group": "91–365"
+    },
+    {
+      "actual": 52.516697443999995,
+      "predicted": 54.701167161940994,
+      "age": 365,
+      "group": "91–365"
+    },
+    {
+      "actual": 52.1243856,
+      "predicted": 52.14500801363187,
+      "age": 180,
+      "group": "91–365"
+    },
+    {
+      "actual": 43.698299404,
+      "predicted": 42.76011451897878,
+      "age": 365,
+      "group": "91–365"
+    },
+    {
+      "actual": 35.076402024,
+      "predicted": 34.146085265995985,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 32.823194456,
+      "predicted": 30.77067257617217,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 39.779317819999996,
+      "predicted": 38.82962226204765,
+      "age": 180,
+      "group": "91–365"
+    },
+    {
+      "actual": 49.185149411999994,
+      "predicted": 50.52963880925486,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 50.94882902,
+      "predicted": 51.94646873412853,
+      "age": 180,
+      "group": "91–365"
+    },
+    {
+      "actual": 30.275580636,
+      "predicted": 25.629238778459808,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 36.3009114,
+      "predicted": 35.050350601698426,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 41.2996124,
+      "predicted": 34.159024130811545,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 40.59634688,
+      "predicted": 42.61675869089555,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 46.80163088,
+      "predicted": 49.017358723978816,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 37.997022359999995,
+      "predicted": 43.62119199327043,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 56.095767359999996,
+      "predicted": 49.48586885352557,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 61.09446836,
+      "predicted": 60.71186515055798,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 59.79825348,
+      "predicted": 57.62577343593557,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 60.2946762,
+      "predicted": 59.07465535248943,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 68.29949256,
+      "predicted": 64.19797322416298,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 71.29871315999999,
+      "predicted": 67.63319358390149,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 49.89737812,
+      "predicted": 55.97563876468318,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 60.19814956,
+      "predicted": 61.04260318129014,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 58.798513279999995,
+      "predicted": 60.257478609743195,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 54.896079119999996,
+      "predicted": 58.943582428324845,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 72.99482412,
+      "predicted": 74.98073065403237,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 66.59648684,
+      "predicted": 64.85409717592786,
+      "age": 91,
+      "group": "91–365"
+    },
+    {
+      "actual": 66.69990824,
+      "predicted": 68.73040870158266,
+      "age": 91,
+      "group": "91–365"
+    },
+    {
+      "actual": 82.5992248,
+      "predicted": 79.864866014663,
+      "age": 91,
+      "group": "91–365"
+    },
+    {
+      "actual": 24.44881896,
+      "predicted": 21.20724643294011,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 40.7135578,
+      "predicted": 35.0995965634987,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 27.66177712,
+      "predicted": 30.549589178500465,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 12.45193656,
+      "predicted": 12.711696806191426,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 24.986610239999997,
+      "predicted": 22.148339678476482,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 15.04436632,
+      "predicted": 11.25512938149712,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 20.91870184,
+      "predicted": 21.799995539686975,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 24.90387312,
+      "predicted": 26.85624820923477,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 50.77301264,
+      "predicted": 47.41673455757597,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 13.35515012,
+      "predicted": 12.049266067014283,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 38.32797084,
+      "predicted": 37.90242853877291,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 42.347615919999996,
+      "predicted": 41.84304429786148,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 13.54130864,
+      "predicted": 18.645448166214823,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 26.310404159999997,
+      "predicted": 29.81163165468086,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 13.33446584,
+      "predicted": 18.743681976849633,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 31.35047372,
+      "predicted": 27.95767244129084,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 47.8151606,
+      "predicted": 48.00003710437297,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 15.43736764,
+      "predicted": 15.671346566808214,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 26.77235308,
+      "predicted": 26.36987081878345,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 13.12072828,
+      "predicted": 15.842710920502114,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 13.62404576,
+      "predicted": 13.441797534383689,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 35.570066839999996,
+      "predicted": 36.82411556504471,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 7.3980774799999995,
+      "predicted": 13.760962964137942,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 48.97348028,
+      "predicted": 49.84674341204062,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 55.6407132,
+      "predicted": 55.62243525306528,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 48.718374159999996,
+      "predicted": 47.20906777230196,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 33.35684888,
+      "predicted": 32.6385919698502,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 28.6822016,
+      "predicted": 29.305474600171415,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 51.0556978,
+      "predicted": 45.3096235051586,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 55.82687172,
+      "predicted": 55.49711141927273,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 42.21661548,
+      "predicted": 42.58224007530157,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 23.80071152,
+      "predicted": 24.389610149918813,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 56.847296199999995,
+      "predicted": 56.31289436641959,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 21.91154728,
+      "predicted": 23.47756464294193,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 51.95891136,
+      "predicted": 52.72602833286908,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 17.57474324,
+      "predicted": 20.20931483732681,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 17.36790044,
+      "predicted": 20.836610890674223,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 45.939785879999995,
+      "predicted": 43.47152739948267,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 59.30183076,
+      "predicted": 54.30570650069358,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 35.9561734,
+      "predicted": 42.899040009510635,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 55.50971276,
+      "predicted": 54.25655403329884,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 18.01600788,
+      "predicted": 21.617125496207127,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 52.20022796,
+      "predicted": 46.16737430542692,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 26.04840328,
+      "predicted": 27.49300955475428,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 36.3009114,
+      "predicted": 36.7321668043702,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 43.0577762,
+      "predicted": 40.2347384696058,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 57.226507999999995,
+      "predicted": 68.7651523392369,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 60.280886679999995,
+      "predicted": 55.27004801732323,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 56.83350668,
+      "predicted": 54.67829604886336,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 44.13335876,
+      "predicted": 45.5063614083081,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 52.30364936,
+      "predicted": 41.8172770608992,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 29.15794004,
+      "predicted": 27.741460207652636,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 20.72564856,
+      "predicted": 19.09707998416185,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 14.94094492,
+      "predicted": 18.880095621583767,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 15.520104759999999,
+      "predicted": 20.4448781720655,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 12.5484632,
+      "predicted": 9.507371049064563,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 12.17614616,
+      "predicted": 17.81231434838818,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 24.28334472,
+      "predicted": 27.870289343221927,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 20.72564856,
+      "predicted": 24.774580768492534,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 48.587373719999995,
+      "predicted": 47.003695189915966,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 31.715896,
+      "predicted": 36.46555256344365,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 39.2656582,
+      "predicted": 36.92012235085572,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 50.93848688,
+      "predicted": 53.53036946932774,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 41.1617172,
+      "predicted": 40.33986774968044,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 52.95865156,
+      "predicted": 54.09388707770661,
+      "age": 100,
+      "group": "91–365"
+    },
+    {
+      "actual": 47.96684532,
+      "predicted": 55.77976016609104,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 29.54897143054136,
+      "predicted": 28.38634289997495,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 72.09850532,
+      "predicted": 65.35984238831375,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 32.109882284729316,
+      "predicted": 32.184780691473804,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 44.520450284729314,
+      "predicted": 48.26709359859301,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 23.84897484,
+      "predicted": 37.53831204114587,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 32.068218236,
+      "predicted": 32.448005899482254,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 19.199148695999998,
+      "predicted": 21.50353917322483,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 54.315540328,
+      "predicted": 52.65543154823243,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 24.404692496,
+      "predicted": 24.240019090384553,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 21.859147104,
+      "predicted": 27.544611997632295,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 25.422359072,
+      "predicted": 27.61695151533175,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 27.935499091999997,
+      "predicted": 31.93500355103659,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 32.626693796000005,
+      "predicted": 37.07165007187437,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 17.236210524,
+      "predicted": 15.700075319709697,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 39.435269296,
+      "predicted": 45.88164236279275,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 33.082437432,
+      "predicted": 36.51208100821072,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 32.051670812,
+      "predicted": 29.50705871331111,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 25.447869684,
+      "predicted": 27.129839640446768,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 25.216895223999998,
+      "predicted": 24.27201092311319,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 38.70028788,
+      "predicted": 47.34178333236723,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 37.813621743999995,
+      "predicted": 38.805581357592345,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 33.0431373,
+      "predicted": 40.21771161591886,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 14.54104884,
+      "predicted": 13.452330538931204,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 11.483912255999998,
+      "predicted": 10.803618587505309,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 36.44570136,
+      "predicted": 38.634729414393014,
+      "age": 180,
+      "group": "91–365"
+    },
+    {
+      "actual": 38.89334116,
+      "predicted": 40.40120264411487,
+      "age": 365,
+      "group": "91–365"
+    },
+    {
+      "actual": 21.26343984,
+      "predicted": 18.876053774567325,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 27.53077668,
+      "predicted": 25.79633023914264,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 32.922478999999996,
+      "predicted": 32.36441031294133,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 12.24509376,
+      "predicted": 16.101071562532887,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 43.69898888,
+      "predicted": 40.06393462009689,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 19.539060364,
+      "predicted": 22.150546579504795,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 47.714497103999996,
+      "predicted": 41.317068846790214,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 29.89223198,
+      "predicted": 27.762112921108404,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 39.321505756,
+      "predicted": 39.21454953106385,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 13.565440299999999,
+      "predicted": 11.024412952722997,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 15.748321315999998,
+      "predicted": 15.970130833312218,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 24.281965768,
+      "predicted": 22.829814116731058,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 22.347985588,
+      "predicted": 21.61768116736979,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 9.561653168,
+      "predicted": 13.456742255517359,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 30.439675923999996,
+      "predicted": 30.12400613349022,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 26.322814728,
+      "predicted": 27.828575550594618,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 32.102692036,
+      "predicted": 32.470806927941226,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 36.964187312,
+      "predicted": 33.172290756516425,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 9.694722036,
+      "predicted": 9.487158652386285,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 51.863763672,
+      "predicted": 50.62067157444947,
+      "age": 90,
+      "group": "29–90"
+    },
+    {
+      "actual": 17.43684804,
+      "predicted": 18.850440015309474,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 30.9574724,
+      "predicted": 18.058795163037413,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 14.49968028,
+      "predicted": 14.120333758413125,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 59.76377968,
+      "predicted": 56.20879918198853,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 29.97841648,
+      "predicted": 32.93527760283269,
+      "age": 56,
+      "group": "29–90"
+    },
+    {
+      "actual": 6.26733684,
+      "predicted": 11.393044706198499,
+      "age": 1,
+      "group": "1–7"
+    },
+    {
+      "actual": 14.699628319999999,
+      "predicted": 18.62605005594366,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 27.923778,
+      "predicted": 28.945380218943377,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 41.244454319999996,
+      "predicted": 40.67399172835984,
+      "age": 360,
+      "group": "91–365"
+    },
+    {
+      "actual": 24.00065956,
+      "predicted": 23.538911476953125,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 14.796154959999999,
+      "predicted": 16.01580703808126,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 14.2032056,
+      "predicted": 14.675592850778234,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 21.6495464,
+      "predicted": 23.67659421548018,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 31.6469484,
+      "predicted": 33.090916889259155,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 39.58281716,
+      "predicted": 40.50990029672031,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 33.79811352,
+      "predicted": 32.906906778311836,
+      "age": 3,
+      "group": "1–7"
+    },
+    {
+      "actual": 42.42345828,
+      "predicted": 41.162138546445874,
+      "age": 7,
+      "group": "1–7"
+    },
+    {
+      "actual": 20.77391188,
+      "predicted": 19.50604523813831,
+      "age": 14,
+      "group": "8–28"
+    },
+    {
+      "actual": 19.98790924,
+      "predicted": 21.49468883752321,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 40.0585556,
+      "predicted": 33.1891173583584,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 38.45897128,
+      "predicted": 44.677537481258895,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 39.45181672,
+      "predicted": 40.45305577972981,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 37.91428524,
+      "predicted": 37.88822245579894,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 33.0603742,
+      "predicted": 29.58412937555898,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 13.45857152,
+      "predicted": 15.907198030784372,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 23.51802636,
+      "predicted": 28.17156155796718,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 40.93419012,
+      "predicted": 46.95133481246816,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 13.29309728,
+      "predicted": 13.47456280842534,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 44.51946532,
+      "predicted": 46.20931821504944,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 26.14492992,
+      "predicted": 32.443086668259404,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 15.520104759999999,
+      "predicted": 14.495813309782655,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 43.5748832,
+      "predicted": 43.71369059599944,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 35.85964676,
+      "predicted": 39.88052668291478,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 10.53519328,
+      "predicted": 10.692633604307261,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 29.06830816,
+      "predicted": 31.86150245526176,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 9.735401119999999,
+      "predicted": 10.485354817299037,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 26.96540636,
+      "predicted": 31.797526220743777,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 30.647208199999998,
+      "predicted": 35.65472560863003,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 24.579819399999998,
+      "predicted": 26.621683082070355,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 22.93197176,
+      "predicted": 25.354046496770536,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 32.720462532,
+      "predicted": 29.647372094288663,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 31.420110796000003,
+      "predicted": 29.769766664903173,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 28.937997196,
+      "predicted": 28.268939270207486,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 36.443632932,
+      "predicted": 32.34313623135201,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 17.959470848000002,
+      "predicted": 17.607588196643423,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 12.459520796,
+      "predicted": 11.488705620382309,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 43.57833058,
+      "predicted": 43.71369059599944,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 33.762260768,
+      "predicted": 34.32502417038817,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 19.98790924,
+      "predicted": 21.785632419351067,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 36.349864196,
+      "predicted": 31.963504628419766,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 45.304778483999996,
+      "predicted": 48.13032991429225,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 52.826961643999994,
+      "predicted": 53.55733528681773,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 35.314271244,
+      "predicted": 33.66732776581597,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 42.14008364399999,
+      "predicted": 41.15032189946271,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 31.875164956000003,
+      "predicted": 30.417812293339303,
+      "age": 28,
+      "group": "8–28"
+    },
+    {
+      "actual": 44.284354003999994,
+      "predicted": 46.05533901588119,
+      "age": 28,
+      "group": "8–28"
+    }
+  ],
+  "importance": [
+    {
+      "feature": "age",
+      "importance": 11.313067726918508,
+      "std": 0.6091674182886696
+    },
+    {
+      "feature": "cement",
+      "importance": 11.200095128631977,
+      "std": 0.5904655315462995
+    },
+    {
+      "feature": "slag",
+      "importance": 6.042826101264764,
+      "std": 0.32144926263687185
+    },
+    {
+      "feature": "water",
+      "importance": 4.895124696453163,
+      "std": 0.4472679715424592
+    },
+    {
+      "feature": "fly_ash",
+      "importance": 2.5585269388571863,
+      "std": 0.2157307716027266
+    },
+    {
+      "feature": "fine_agg",
+      "importance": 0.9478760928520457,
+      "std": 0.10131683696831435
+    },
+    {
+      "feature": "superplasticizer",
+      "importance": 0.738056434675336,
+      "std": 0.11949472923513561
+    },
+    {
+      "feature": "coarse_agg",
+      "importance": 0.3124701147207146,
+      "std": 0.09822354640129946
+    }
+  ],
+  "shap": {
+    "available": true,
+    "method": "CatBoost native Tree SHAP",
+    "features": [
+      {
+        "feature": "w_b_ratio",
+        "mean_abs_shap": 5.481564801593253
+      },
+      {
+        "feature": "log_age",
+        "mean_abs_shap": 4.5910440663300855
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 3.3024752262239656
+      },
+      {
+        "feature": "w_c_ratio",
+        "mean_abs_shap": 2.2184768475806362
+      },
+      {
+        "feature": "cement",
+        "mean_abs_shap": 2.0148934651224018
+      },
+      {
+        "feature": "water",
+        "mean_abs_shap": 1.5438150787244447
+      },
+      {
+        "feature": "slag",
+        "mean_abs_shap": 1.1200530164371783
+      },
+      {
+        "feature": "superplasticizer",
+        "mean_abs_shap": 1.019092060787325
+      },
+      {
+        "feature": "fine_agg",
+        "mean_abs_shap": 0.8420546754578957
+      },
+      {
+        "feature": "fly_ash",
+        "mean_abs_shap": 0.6889483914496536
+      },
+      {
+        "feature": "coarse_agg",
+        "mean_abs_shap": 0.46922991099309613
+      }
+    ],
+    "note": "Atribusi model, bukan sebab-akibat. Fitur rasio berkorelasi dengan komponen asal."
+  },
+  "ranges": {
+    "cement": [
+      102.0,
+      540.0,
+      264.75
+    ],
+    "slag": [
+      0.0,
+      342.1,
+      22.0
+    ],
+    "fly_ash": [
+      0.0,
+      200.1,
+      0.0
+    ],
+    "water": [
+      121.75,
+      247.0,
+      185.35
+    ],
+    "superplasticizer": [
+      0.0,
+      32.2,
+      6.115
+    ],
+    "coarse_agg": [
+      801.0,
+      1145.0,
+      968.0
+    ],
+    "fine_agg": [
+      594.0,
+      992.6,
+      781.0
+    ],
+    "age": [
+      1.0,
+      365.0,
+      28.0
+    ]
+  },
+  "references": [
+    {
+      "authors": "I-Cheng Yeh",
+      "year": 1998,
+      "title": "Modeling of strength of high-performance concrete using artificial neural networks (UCI Dataset ID 165)",
+      "url": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+      "note": "Dataset primer 1.030 sampel, 8 fitur komposisi + umur, target kuat tekan (MPa)."
+    },
+    {
+      "id": "gurfidan_erten_2026",
+      "authors": "Remzi Gürfidan; Kemal Muhammet Erten",
+      "year": 2026,
+      "title": "Prediction and Analysis of Concrete Compressive Strength by Machine Learning Methods",
+      "url": "https://doi.org/10.17798/bitlisfen.1816694",
+      "note": "Menjadi rujukan utama untuk: (1) pembandingan sistematis keluarga algoritma boosting terhadap bagging, jaringan saraf tiruan, dan regresi ber-regularisasi; (2) kerangka analisis galat terstratifikasi berdasarkan kelompok umur curing beton (0-7, 8-28, 29-90, 91-365 hari) dan rasio W/B, yang membuktikan galat prediksi tertinggi berada pada beton umur dini (0-7 hari) dan rasio W/B sangat rendah (<= 0,35); serta (3) keputusan mempertahankan sampel umur panjang (outlier statistik) agar distribusi material tetap realistis.",
+      "access": "full_text_verified (landing page DergiPark & full-text PDF 17 halaman diakses langsung melalui https://dergipark.org.tr/en/download/article-file/5388558; abstrak dari user juga cocok penuh dengan naskah asli)",
+      "method": "Membandingkan 13 algoritma regresi machine learning (CatBoost, XGBoost, Gradient Boosting, LightGBM, Random Forest, Bagging, Keras DNN, SVR-RBF, AdaBoost, Lasso, Ridge, ElasticNet, SVR-Linear) serta 1 model Stacking (top-3: CatBoost + XGBoost + Gradient Boosting dengan meta-learner Ridge menggunakan out-of-fold predictions 5-fold CV) pada dataset UCI Concrete Compressive Strength (N = 1.030 sampel, 8 fitur input). Pembagian data dilakukan secara acak 80:20 (824 latih : 206 uji, random_state = 42) tanpa penghapusan duplikat dan tanpa penghapusan outlier. Optimasi hyperparameter menggunakan RandomizedSearchCV dengan 5-fold cross-validation pada data latih; standardisasi fitur hanya diterapkan secara internal dari statistik data latih pada model linear, SVR, dan DNN. Interpretabilitas dianalisis menggunakan Permutation Importance dan SHAP, disertai analisis galat pada 4 subkelompok umur beton (0-7, 8-28, 29-90, dan 91-365 hari) serta 5 rentang rasio air-terhadap-binder (W/B = Water / (Cement + Slag + Fly Ash)). Hasil terbaik pada data uji dicapai oleh CatBoost (R2 = 0,9469; RMSE = 3,70 MPa; MAE = 2,42 MPa; MSE = 13,673; MAPE = 7,794%), diikuti Stacking top-3 (R2 = 0,9428; RMSE = 3,84 MPa; MAE = 2,53 MPa), XGBoost (R2 = 0,9346; RMSE = 4,10 MPa; MAE = 2,76 MPa), Gradient Boosting (R2 = 0,9272; RMSE = 4,33 MPa; MAE = 2,79 MPa), dan LightGBM (R2 = 0,9270; RMSE = 4,34 MPa; MAE = 2,85 MPa).",
+      "limitations": "Menggunakan seluruh 1.030 sampel mentah dengan pembagian acak 80:20 tanpa menghapus 25 duplikat eksak dan tanpa pengelompokan fitur (group-aware splitting) pada komposisi campuran yang identik, sehingga berpotensi mengalami kebocoran informasi (data leakage) antara data latih dan uji. Selain itu, metrik galat pada Tabel 6 dan Tabel 7 tidak disebutkan satuannya secara eksplisit, belum menyertakan estimasi interval ketidakpastian prediksi (hanya disarankan sebagai pekerjaan masa depan), dan terbatas pada 8 variabel input dasar dari satu dataset historis."
+    },
+    {
+      "id": "loureiro_stefani_2024",
+      "authors": "Arthur Afonso Bitencourt Loureiro; Ricardo Stefani",
+      "year": 2024,
+      "title": "Comparing the performance of machine learning models for predicting the compressive strength of concrete",
+      "url": "https://doi.org/10.1007/s44290-024-00022-w",
+      "note": "Memberikan bukti empiris bahwa: (1) hubungan antara komposisi campuran dan kuat tekan beton bersifat sangat non-linear sehingga regresi linear berganda (MLR) mengalami underfitting; dan (2) pemangkasan fitur menggunakan seleksi linear univariat (SelectKBest F-regression) yang membuang fly ash serta fine aggregate justru merugikan performa model non-linear karena menghilangkan informasi fisik kepadatan kemasan partikel (particle packing) dan reaksi pozolanik.",
+      "access": "full_text_verified (artikel Open Access CC BY 4.0 di Springer Discover Civil Engineering Vol. 1 Art. 19; halaman artikel dan PDF penuh 15 halaman diakses langsung melalui https://link.springer.com/content/pdf/10.1007/s44290-024-00022-w.pdf)",
+      "method": "Mengevaluasi 5 algoritma machine learning—Multiple Linear Regression (MLR), Support Vector Regression (SVR), Random Forest (RF), Gradient Boosting (GB), dan Artificial Neural Networks (ANN)—pada dataset gabungan berjumlah N = 1.234 sampel kuat tekan beton (dataset dasar Yeh/Kaggle yang diperkaya dengan data literatur tambahan, dengan 8 fitur input yang sama). Menggunakan seleksi fitur univariat SelectKBest (uji F-regression) untuk membandingkan skenario seluruh 8 variabel prediktor (K = 8) terhadap 6 variabel prediktor (K = 6, dengan menghapus fly ash dan fine aggregate). Pembagian data menggunakan rasio 80:20 (train:test). Pada skenario K = 8 (data uji), performa terbaik dicapai oleh ANN (R2 = 0,894; RMSE = 5,192 MPa), diikuti GB (R2 = 0,885; RMSE = 5,437 MPa), RF (R2 = 0,868; RMSE = 5,859 MPa), SVR (R2 = 0,836 pada uji dan R2 = 0,897 pada latih; RMSE uji = 6,535 MPa), serta MLR (R2 = 0,582 pada uji; RMSE = 10,359 MPa). Penghapusan fly ash dan fine aggregate (K = 6) menurunkan akurasi hampir seluruh model (mis. ANN turun ke R2 = 0,854; RMSE = 6,098 MPa).",
+      "limitations": "Menggunakan dataset perluasan N = 1.234 (bukan 1.030 baris standar UCI secara murni) sehingga skornya tidak dapat dibandingkan secara langsung tanpa penyesuaian domain sampel. Tidak mendokumentasikan pemeriksaan maupun pembersihan data duplikat, tidak menjelaskan protokol cross-validation secara rinci di luar grid search SVR, menunjukkan celah overfitting pada GB (R2 latih 0,998 vs uji 0,885), dan terdapat inkonsistensi pelaporan angka SVR di abstrak (mengutip R2 latih 0,897 bersama RMSE uji 6,535 MPa)."
+    },
+    {
+      "id": "abriantoro_khana_2023",
+      "authors": "Adji Putra Abriantoro; J. Rajes Khana",
+      "year": 2023,
+      "title": "Optimasi Mix Design Beton Melalui Teknologi Machine Learning",
+      "url": "https://rekayasainfrastruktur.unwir.ac.id/index.php/jri/article/download/228/190/930",
+      "note": "Menjadi baseline literatur berbahasa Indonesia pada dataset UCI Concrete Compressive Strength yang mengonfirmasi bahwa model regresi linear standar maupun ber-regularisasi L1/L2 (Lasso dan Ridge) hanya mampu menjelaskan sekitar 54%-57% variansi kuat tekan beton, sedangkan metode pohon keputusan dan ensemble bagging (Random Forest) meningkatkan daya prediksi secara drastis.",
+      "access": "full_text_verified (PDF teks penuh 12 halaman dari Jurnal Rekayasa Infrastruktur Vol. 9 No. 2, November 2023, hlm. 95-106 berhasil diunduh dan diekstrak secara langsung)",
+      "method": "Menggunakan dataset Concrete Compressive Strength dari UCI Machine Learning Repository (8 fitur input material dan umur beton; target kuat tekan dalam MPa) melalui tahapan pengumpulan data, pra-pemrosesan dan standardisasi fitur, Exploratory Data Analysis (EDA), pelatihan model, serta evaluasi metrik RMSE, MSE, MAE, dan R2. Membandingkan 5 algoritma regresi: Linear Regression (R2 = 0,57; RMSE = 10,29; MSE = 105,78; MAE = 8,23), Lasso Regression (R2 = 0,54; RMSE = 10,68; MSE = 114,13; MAE = 8,66), Ridge Regression (R2 = 0,57; RMSE = 10,29; MSE = 105,86; MAE = 8,24), Decision Tree Regressor (R2 = 0,83; RMSE = 6,44 pada tabel atau 7,31 pada teks; MSE = 41,47; MAE = 4,33), dan Random Forest Regressor sebagai model terbaik (R2 = 0,89; RMSE = 5,41 pada tabel atau 5,11 pada teks; MSE = 26,45; MAE = 3,56).",
+      "limitations": "Spesifikasi protokol eksperimen sangat minim: naskah tidak menyebutkan jumlah baris data secara eksplisit (1.030 atau 1.005), tidak melaporkan penanganan baris duplikat, tidak mencantumkan rasio pembagian train/test maupun random seed, tidak menggunakan cross-validation atau hyperparameter tuning, tidak melakukan analisis galat per kelompok umur, dan memuat ketidaksesuaian angka RMSE antara tabel dan paragraf narasi (mis. Decision Tree 6,44 vs 7,31; Random Forest 5,41 vs 5,11 padahal akar dari MSE 26,45 adalah 5,14)."
+    },
+    {
+      "id": "nikoopayan_tak_etal_2025",
+      "authors": "Mohammad Saleh Nikoopayan Tak; Yanxiao Feng; Mohamed Mahgoub",
+      "year": 2025,
+      "title": "Advanced Machine Learning Techniques for Predicting Concrete Compressive Strength",
+      "url": "https://doi.org/10.3390/infrastructures10020026",
+      "note": "Mengonfirmasi keberadaan 25 baris duplikat eksak (1.030 -> 1.005) pada dataset UCI, mendemonstrasikan kegunaan pemeriksaan multikolinearitas (VIF) untuk memotivasi rekayasa fitur rasio fisik (W/C ratio), serta menerapkan analisis SHAP dan PDP untuk memvalidasi peran dominan rasio W/C dan umur beton.",
+      "access": "full_text_verified (landing page MDPI & full-text PDF Open Access 26 halaman pada Infrastructures 2025, 10(2), 26 diakses langsung melalui CDN resmi MDPI https://mdpi-res.com/d_attachment/infrastructures/infrastructures-10-00026/article_deploy/infrastructures-10-00026.pdf; klaim abstrak/ringkasan user juga diverifikasi penuh terhadap bagian 2.2.1 dan Tabel 4)",
+      "method": "Mengolah dataset UCI Concrete Compressive Strength (1.030 baris awal) melalui: (1) penghapusan 25 baris duplikat eksak menggunakan duplicated() sehingga tersisa 1.005 baris; (2) penghapusan outlier menggunakan aturan Interquartile Range (IQR: di luar Q1 - 1,5 IQR hingga Q3 + 1,5 IQR), terutama pada variabel umur (age) dan variabel lain, yang memangkas dataset dari 1.005 menjadi 911 observasi (batas maksimum age tersisa 120 hari); (3) analisis Variance Inflation Factor (VIF) dan rekayasa fitur rasio air-semen (W/C = Water/Cement) serta rasio agregat kasar-halus (C/F = Coarse/Fine); (4) normalisasi MinMaxScaler [0, 1]; dan (5) pembagian 80:20 (728 latih : 183 uji) terstratifikasi berdasarkan 10 bin kuantil target, disertai uji Kolmogorov-Smirnov antar-split dan optimasi GridSearchCV dengan 5-fold CV. Mengevaluasi 7 model regresi (Gradient Boosting Regressor terbaik dengan R2 = 0,94 dan MSE = 15,79; Random Forest R2 = 0,91 dan MSE = 21,61; Neural Network R2 = 0,90 dan MSE = 24,20; AdaBoost R2 = 0,90 dan MSE = 24,27; KNN R2 = 0,84; Decision Tree R2 = 0,83; Linear Regression R2 = 0,69) serta 5 model klasifikasi, dilengkapi analisis SHAP, Partial Dependence Plots (PDP), dan kurva ukuran sampel.",
+      "limitations": "Penghapusan 94 baris outlier berbasis IQR (1.005 -> 911 baris) memotong seluruh sampel beton berumur panjang di atas 120 hari (180, 270, 360, dan 365 hari semuanya hilang pada Tabel 4). Praktik ini TIDAK boleh diikuti secara membabi buta karena pengujian umur lanjut adalah domain fisik yang sah, bukan kesalahan pencatatan; pemangkasan tersebut menyempitkan variansi domain dan membuat metrik uji tampak lebih mudah. Selain itu, MinMaxScaler diterapkan sebelum pembagian data dan duplikat parsial (komposisi identik dengan kuat tekan berbeda) tidak dikelompokkan saat split."
+    },
+    {
+      "id": "airlangga_2024",
+      "authors": "Gregorius Airlangga",
+      "year": 2024,
+      "title": "Comparison of Predictive Modeling Concrete Compressive Strength with Machine Learning Approaches",
+      "url": "https://doi.org/10.30737/ukarst.v8i1.5532",
+      "note": "Menjadi acuan pelaporan performa lintas-lipatan (mean R2 +/- SD pada 5-fold cross-validation) alih-alih hanya mengandalkan satu angka split tunggal, serta memperkuat bukti keunggulan algoritma pohon boosting/bagging (XGBoost, Random Forest, Gradient Boosting) dan interpretasi SHAP (umur dan semen sebagai prediktor paling signifikan) di atas model linear, KNN, dan SVR.",
+      "access": "full_text_verified (halaman OJS UKaRsT & full-text PDF 10 halaman dari UKaRsT Vol. 8 No. 1, 2024, hlm. 32-41 diakses langsung melalui https://ojs.unik-kediri.ac.id/index.php/ukarst/article/download/5532/3517; angka pada ringkasan user diverifikasi sama persis dengan Tabel 1 naskah asli)",
+      "method": "Mengevaluasi 6 algoritma machine learning pada dataset UCI Concrete Compressive Strength (N = 1.030 sampel, 8 fitur input) menggunakan skema 5-fold cross-validation dengan metrik utama rata-rata R2 dan simpangan baku antar-fold. Mencakup tahapan EDA, feature engineering, penskalaan fitur dengan StandardScaler dan MinMaxScaler, RandomizedSearchCV untuk optimasi Random Forest, serta analisis SHAP pada Random Forest. Hasil rata-rata R2 +/- simpangan baku 5-fold CV (Tabel 1): XGBoost mencapai performa tertinggi sebesar 0,9178 +/- 0,0296 (0,91779966 +/- 0,02964970), diikuti Random Forest (0,8985 +/- 0,0247), Gradient Boosting (0,8928 +/- 0,0184), KNN (0,6722 +/- 0,0469), SVR (0,6108 +/- 0,0316), dan Linear Regression (0,5886 +/- 0,0488).",
+      "limitations": "Menggunakan seluruh 1.030 sampel mentah tanpa menghapus 25 baris duplikat eksak dan tanpa GroupKFold pada komposisi campuran yang berulang, sehingga duplikat yang tersebar lintas fold berpotensi membocorkan informasi validasi. Selain itu, naskah hanya melaporkan metrik R2 tanpa RMSE atau MAE dalam satuan MPa, tidak merinci rumus fitur baru yang direkayasa maupun pemisahan held-out test set di luar 5-fold CV, serta tidak melakukan analisis galat per kelompok umur beton."
+    },
+    {
+      "id": "fakhruddin_etal_2026",
+      "authors": "Musthafa 'Abduh Fakhruddin; Sri Winarno; Acun Kardianawati",
+      "year": 2026,
+      "title": "Machine Learning Prediction of Concrete Compressive Strength: Model Comparison, CatBoost Optimization, and SHAP Interpretation",
+      "url": "https://doi.org/10.36080/idealis.v9i2.3848",
+      "note": "Menjadi tolok ukur metodologis terkuat dalam literatur terkait untuk: (1) pembedaan eksplisit antara 25 duplikat eksak (artefak pelaporan) dan replikasi eksperimen (komposisi identik dengan target berbeda); (2) protokol pencegahan kebocoran pra-pemrosesan dan pemilihan model berbasis CV sebelum pengujian akhir pada held-out test set; (3) rekayasa fitur rasio W/C dan W/B; serta (4) evaluasi statistik inferensial lintas-lipatan dan analisis degradasi akurasi pada beton mutu tinggi.",
+      "access": "full_text_verified (halaman jurnal IDEALIS Vol. 9 No. 2, Juli 2026, hlm. 393-406 & full-text PDF 14 halaman diakses langsung melalui https://jom.fti.budiluhur.ac.id/IDEALIS/article/download/3848/1495; seluruh klaim abstrak user diverifikasi cocok dengan Tabel 2, Tabel 4, dan Tabel 6 naskah asli)",
+      "method": "Membersihkan dataset UCI Concrete Compressive Strength dari 1.030 menjadi 1.005 baris dengan menghapus 25 duplikat eksak (seluruh fitur dan target identik), sembari mempertahankan barisan dengan komposisi campuran identik tetapi nilai kuat tekan berbeda sebagai variasi replikasi pengujian laboratorium. Menambahkan 2 fitur rekayasa domain yaitu Water-to-Cement Ratio (W/C) dan Water-to-Binder Ratio (W/B). Membagi data secara acak 80:20 (random_state = 42) dan memasang StandardScaler khusus model linear/SVR yang di-fit hanya pada data latih untuk mencegah preprocessing leakage. Membandingkan 9 algoritma baseline pada data latih menggunakan 10x5-fold repeated cross-validation (50 skor evaluasi), uji omnibus Linear Mixed-Effects Model (LMM) dengan Likelihood-Ratio Test (p < 0,0001), dan uji berpasangan post-hoc Nadeau-Bengio corrected t-test dengan koreksi Holm-Bonferroni: CatBoost unggul signifikan (CV R2 = 0,931 [95% CI: 0,927-0,935]; RMSE = 4,173 MPa; MAE = 2,784 MPa), diikuti LightGBM (CV R2 = 0,916), XGBoost (0,910), Random Forest (0,898), Decision Tree (0,820), SVR (0,600), Ridge (0,596), Linear Regression (0,596), dan Lasso (0,578). Melakukan optimasi Bayesian Optuna TPE 2 tahap sebanyak 400 trial (2 x 200 trial, early stopping patience = 100, maks 3.000 iterasi) pada data latih untuk 3 model teratas. Pada held-out test set, CatBoost teroptimasi meraih Test R2 = 0,943, RMSE = 4,142 MPa, MAE = 2,616 MPa (CV R2 = 0,940; Train R2 = 0,987), mengungguli XGBoost (Test R2 = 0,934; RMSE = 4,427 MPa; MAE = 2,827 MPa) dan LightGBM (Test R2 = 0,932; RMSE = 4,507 MPa; MAE = 2,868 MPa). Dilengkapi analisis SHAP (Age dan W/B ratio sebagai prediktor terpenting), kurva belajar, dan analisis galat per tertile kuat tekan.",
+      "limitations": "Meskipun telah mengidentifikasi kelompok campuran berfitur identik dengan nilai kuat tekan berbeda (dalam audit langsung pada data/Concrete_Data.xls terdapat 996 kombinasi 8-fitur unik baik pada presisi float mentah maupun pembulatan 2 desimal, sementara 992 kombinasi baru terbentuk pada pembulatan 1 desimal karena 4 pasangan superplasticizer 11,61 vs 11,64; Fakhruddin dkk. melaporkan 992 grup unik dan 9 kelompok berfitur identik dengan target berbeda pada versi tabel yang mereka bulatkan), pembagian train/test 80:20 dan 10x5-fold CV masih menggunakan random split biasa (bukan GroupShuffleSplit atau GroupKFold), sehingga replikasi dengan 8 fitur yang sama persis masih dapat terpisah antara data latih dan uji. Selain itu, analisis galat disegmentasi berdasarkan tertile nilai target (kuat tekan) dan belum berdasarkan kelompok umur beton maupun dilengkapi interval prediksi terkalibrasi (conformal prediction)."
+    }
+  ],
+  "downloads": [
+    {
+      "name": "age_metrics.csv",
+      "url": "/api/download/age_metrics.csv"
+    },
+    {
+      "name": "calibration_scores.csv",
+      "url": "/api/download/calibration_scores.csv"
+    },
+    {
+      "name": "cv_manifest.csv",
+      "url": "/api/download/cv_manifest.csv"
+    },
+    {
+      "name": "duplicate_summary.csv",
+      "url": "/api/download/duplicate_summary.csv"
+    },
+    {
+      "name": "holdout_models.csv",
+      "url": "/api/download/holdout_models.csv"
+    },
+    {
+      "name": "holdout_regimes.csv",
+      "url": "/api/download/holdout_regimes.csv"
+    },
+    {
+      "name": "model_comparison.csv",
+      "url": "/api/download/model_comparison.csv"
+    },
+    {
+      "name": "paired_folds.csv",
+      "url": "/api/download/paired_folds.csv"
+    },
+    {
+      "name": "paired_oof.csv",
+      "url": "/api/download/paired_oof.csv"
+    },
+    {
+      "name": "permutation_importance.csv",
+      "url": "/api/download/permutation_importance.csv"
+    },
+    {
+      "name": "selection_folds.csv",
+      "url": "/api/download/selection_folds.csv"
+    },
+    {
+      "name": "shap_values.csv",
+      "url": "/api/download/shap_values.csv"
+    },
+    {
+      "name": "split_manifest.csv",
+      "url": "/api/download/split_manifest.csv"
+    },
+    {
+      "name": "test_predictions.csv",
+      "url": "/api/download/test_predictions.csv"
+    },
+    {
+      "name": "tuning_CatBoost.csv",
+      "url": "/api/download/tuning_CatBoost.csv"
+    },
+    {
+      "name": "tuning_XGBoost.csv",
+      "url": "/api/download/tuning_XGBoost.csv"
+    }
+  ],
+  "skipped_models": [],
+  "tuning": {
+    "CatBoost": {
+      "params": {
+        "learning_rate": 0.07276927149421672,
+        "iterations": 500,
+        "depth": 4,
+        "l2_leaf_reg": 1.6432378919707622
+      },
+      "cv_rmse": 4.5059668240166575,
+      "trials": 12
+    },
+    "XGBoost": {
+      "params": {
+        "learning_rate": 0.06652801978791024,
+        "n_estimators": 400,
+        "max_depth": 4,
+        "subsample": 0.8573450991017149,
+        "reg_lambda": 0.1238513729886093
+      },
+      "cv_rmse": 4.420517563209935,
+      "trials": 12
+    }
+  },
+  "reproducibility": {
+    "python": "3.14.7",
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "catboost": "1.2.10",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "optuna": "5.0.0",
+      "shap": "0.54.1",
+      "joblib": "1.6.0",
+      "fastapi": "0.162.2",
+      "uvicorn": "0.54.0",
+      "xlrd": "2.0.2"
+    },
+    "dataset_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+    "quick": false,
+    "trials_per_tuned_model": 12,
+    "elapsed_seconds": 328.1082027000375,
+    "source_sha256": {
+      "experiment.py": "e14d7852e0a30caebe8243dbc422d11c4a941004760ccce091531428d67e0e10",
+      "utils.py": "339733e0e10a767263abb77ac18ed4c92591050a1372d298ac32f1fe7c1a7dde"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "best_model": "Gradient Boosting",
+  "features": [
+    "cement",
+    "slag",
+    "fly_ash",
+    "water",
+    "superplasticizer",
+    "coarse_agg",
+    "fine_agg",
+    "age"
+  ],
+  "ranges": {
+    "cement": [
+      102.0,
+      540.0,
+      265.0
+    ],
+    "slag": [
+      0.0,
+      359.4,
+      20.0
+    ],
+    "fly_ash": [
+      0.0,
+      200.1,
+      0.0
+    ],
+    "water": [
+      121.75,
+      247.0,
+      185.7
+    ],
+    "superplasticizer": [
+      0.0,
+      32.2,
+      6.1
+    ],
+    "coarse_agg": [
+      801.0,
+      1145.0,
+      968.0
+    ],
+    "fine_agg": [
+      594.0,
+      992.6,
+      780.0
+    ],
+    "age": [
+      1.0,
+      365.0,
+      28.0
+    ]
+  },
+  "metrics_test": {
+    "MAE": 2.5831,
+    "RMSE": 4.1565,
+    "R2 (test)": 0.9421
+  },
+  "best_params": {
+    "Random Forest": {
+      "n_estimators": 500,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": 0.8,
+      "max_depth": 16
+    },
+    "Gradient Boosting": {
+      "subsample": 0.6,
+      "n_estimators": 800,
+      "min_samples_leaf": 3,
+      "max_depth": 4,
+      "learning_rate": 0.05
+    }
+  },
+  "n_rows": 1005
+}
