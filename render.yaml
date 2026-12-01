@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: betoniq-app
+    env: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: BETONIQ_LOG_LEVEL
+        value: INFO
+      - key: BETONIQ_RATE_LIMIT_RPM
+        value: "120"
+      - key: BETONIQ_MAX_BODY_BYTES
+        value: "2097152"
+      - key: BETONIQ_CORS_ORIGINS
+        value: "*"
+    healthCheckPath: /healthz

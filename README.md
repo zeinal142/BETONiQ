@@ -75,14 +75,18 @@ Tampilan BETONIQ memuat 4 area utama beserta 5 modul analisis laboratorium inter
 
 Frontend tanpa dependensi JavaScript runtime eksternal: `static/index.html`, `static/style.css`, `static/app.js`, `static/favicon.svg`, dan font lokal dari proyek asli. Paket model dan dataset tetap disertakan.
 
-### Menjalankan via Docker / Hugging Face Spaces (Docker SDK)
+### Menjalankan via Docker / Deployment Render.com
 
 ```bash
+# Pengujian kontainer lokal
 docker build -t betoniq-app .
 docker run --rm -p 7860:7860 betoniq-app
 ```
 
-Aplikasi akan mendengarkan pada `http://0.0.0.0:7860` (`PORT` otomatis terbaca, endpoint liveness tersedia di `/healthz`, dan seluruh kontainer berjalan non-root UID `1000`). Lihat `.env.example` untuk konfigurasi *rate limiting*, batas ukuran payload, dan CORS.
+Aplikasi siap di-deploy langsung ke **Render.com** (mendukung `Dockerfile` gratis 100%):
+- File Blueprint `render.yaml` sudah disertakan di root repo untuk **1-Click Blueprint Deploy**.
+- Health check otomatis terhubung ke `/healthz`.
+- `app.py` otomatis membaca `PORT` dinamis yang diberikan oleh Render.
 
 ```bash
 pytest -v                           # Pengujian penuh backend (18 unit test, mencakup tests/test_api.py)
