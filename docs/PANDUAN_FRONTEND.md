@@ -10,7 +10,7 @@ Backend menggunakan **FastAPI** dan menyajikan API REST serta berkas statis.
 
 ### Persyaratan Lingkungan
 - Python 3.10+ (atau 3.14)
-- Dependensi ada di `requirements.txt`:
+- Dependensi menjalankan aplikasi ada di `requirements.txt` (penelitian/pengujian: `requirements-dev.txt`):
   ```bash
   pip install -r requirements.txt
   ```
@@ -164,5 +164,5 @@ proyek_beton/
 │   ├── app.js
 │   └── fonts/
 ├── results/                    # Hasil verifikasi screenshot UI & artefak tambahan
-└── tests/                      # 16 unit test Python + 6 tes JS frontend + 5 tes browser E2E
+└── tests/                      # 18 unit test Python + 7 tes JS frontend + 5 tes browser E2E
 ```

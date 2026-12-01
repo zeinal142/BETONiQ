@@ -51,8 +51,8 @@ Versi library tercatat pada `artifacts/results/report.json`: artefak diproduksi 
 
 ## Verifikasi
 
-- `pytest -v` — pengujian penuh backend (16 unit test mencakup API, duplikat, eksperimen, dan metodologi; atau `pytest -q tests/test_api.py` untuk 6 tes API saja).
-- `node --test tests/frontend.test.cjs` — 6 tes parser CSV, antarmuka dasar, SVG, client REST, dan validasi input tanpa instalasi dependensi Node tambahan.
+- `pytest -v` — pengujian penuh backend (18 unit test mencakup API, duplikat, eksperimen, dan metodologi; atau `pytest -q tests/test_api.py` untuk 8 tes API saja).
+- `node --test tests/frontend.test.cjs` — 7 tes parser CSV, antarmuka dasar, SVG, client REST, dan validasi input tanpa instalasi dependensi Node tambahan.
 - `npm install && npm run test:browser` — 5 tes browser E2E (butuh Chrome/Chromium serta dukungan `playwright-core`).
 
 Dalam lingkungan pembuatan paket, pengujian API dan unit JavaScript berhasil. Uji browser visual juga dijalankan melalui Python Playwright dengan data yang diteruskan dari FastAPI lokal; hasil screenshot tersimpan di `results/ui-verification-v2/`. Pengujian semua modul penelitian yang perlu membuka XLS membutuhkan library `xlrd` sebagaimana tercantum dalam `requirements.txt`.

@@ -1,17 +1,18 @@
+# Render Blueprint untuk BETONIQ.
+# Cara pakai: Render Dashboard -> New -> Blueprint -> pilih repo ini.
+# Port diberikan otomatis oleh Render lewat variabel PORT (dibaca oleh app.py).
+# Nilai bawaan lain (HOST, batas body, dll.) ada di Dockerfile.
 services:
   - type: web
     name: betoniq-app
-    env: docker
-    plan: free
+    runtime: docker
+    plan: free            # layanan free akan "tidur" saat idle; akses pertama lebih lambat
     region: singapore
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
     envVars:
       - key: BETONIQ_LOG_LEVEL
         value: INFO
       - key: BETONIQ_RATE_LIMIT_RPM
         value: "120"
-      - key: BETONIQ_MAX_BODY_BYTES
-        value: "2097152"
-      - key: BETONIQ_CORS_ORIGINS
-        value: "*"
-    healthCheckPath: /healthz

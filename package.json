@@ -1,5 +1,5 @@
 {
-  "name": "beton-lab-ui-tests",
+  "name": "betoniq-tests",
   "private": true,
   "version": "1.0.0",
   "description": "Pengujian antarmuka native BETON / LAB; tidak menambah dependensi runtime web.",

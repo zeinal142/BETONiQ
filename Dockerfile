@@ -3,11 +3,11 @@ FROM python:3.14-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    HOST=0.0.0.0 \
     PORT=7860 \
     BETONIQ_LOG_LEVEL=INFO \
     BETONIQ_RATE_LIMIT_RPM=120 \
-    BETONIQ_MAX_BODY_BYTES=2097152 \
-    BETONIQ_CORS_ORIGINS=*
+    BETONIQ_MAX_BODY_BYTES=2097152
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \

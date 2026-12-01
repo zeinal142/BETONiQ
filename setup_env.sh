@@ -13,6 +13,6 @@ else
 fi
 
 "$VPY" -m pip install -q --upgrade pip
-"$VPY" -m pip install -q -r requirements.txt
+"$VPY" -m pip install -q -r requirements-dev.txt
 
-echo "Environment siap. Jalankan '.venv/Scripts/python app.py' atau '.venv/Scripts/pytest -q'."
+echo "Environment siap. Jalankan '.venv/bin/python app.py' (Windows: '.venv/Scripts/python app.py') atau pytest -q."

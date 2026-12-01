@@ -1,0 +1,20 @@
+# Dependensi untuk PENELITIAN, NOTEBOOK, dan PENGUJIAN.
+# Pasang dengan: pip install -r requirements-dev.txt
+-r requirements-prod.txt
+
+# Eksperimen & pemodelan (experiment.py, notebook)
+xlrd
+openpyxl
+matplotlib
+seaborn
+xgboost
+lightgbm
+shap
+optuna
+
+# Pengujian & notebook
+pytest
+httpx
+nbformat
+nbclient
+ipykernel

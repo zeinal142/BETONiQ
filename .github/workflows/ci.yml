@@ -20,7 +20,7 @@ jobs:
       - name: Install Python production + test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-prod.txt pytest httpx
+          pip install -r requirements-prod.txt pytest httpx xlrd
 
       - name: Run Pytest suite
         run: pytest -v
@@ -39,5 +39,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Docker image (HF Spaces SDK parity)
+      - name: Build Docker image
         run: docker build -t betoniq-ci:latest .
+
+      - name: Run container and check /healthz
+        run: |
+          docker run -d --name betoniq -p 7860:7860 betoniq-ci:latest
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:7860/healthz; then echo; exit 0; fi
+            sleep 2
+          done
+          docker logs betoniq
+          exit 1

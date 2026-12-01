@@ -92,7 +92,7 @@ Proyek ini dibangun melalui 7 tahapan rekayasa data dan perangkat lunak yang sis
 ┌────────────────────────────────────▼────────────────────────────────────┐
 │ 7. DEPLOYMENT FULL-STACK (FastAPI + Web BETONIQ + 27 Automated Tests)   │
 │    • Endpoint /api/health, /api/report, /api/predict, /api/download/*   │
-│    • 16 Pytest + 6 Node Frontend Unit Tests + 5 Playwright E2E Tests    │
+│    • 18 Pytest + 7 Node Frontend Unit Tests + 5 Playwright E2E Tests    │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -232,7 +232,7 @@ Tabel berikut adalah rangkuman cepat bagi seluruh anggota tim saat menghadapi pe
 | **3** | **Di proposal tertulis Linear Regression, Random Forest, dan Gradient Boosting; mengapa di sistem muncul CatBoost & Ridge?** | Ketiga keluarga proposal tetap masuk tabel 10 model: **Ridge** sebagai *linear baseline* terregulasi (Test R² `0,8315`), **Random Forest** (Test R² `0,9101`), dan **Gradient Boosting** (Test R² `0,9272`). Kami memperluas komparasi ke GBDT modern (CatBoost, XGBoost, LightGBM) + Optuna; **CatBoost** menang bersih pada CV (`RMSE 4,3767 ± 0,3995`) dan Holdout (`R² 0,9479`, `RMSE 3,5307 MPa`), selaras dengan referensi Gürfidan & Erten (2026). |
 | **4** | **Apakah deduplikasi merusak akurasi? Bagaimana membaca interval ±5,86 MPa tiap umur?** | Pada 50-fold paired CV (*kontrol tetap Gradient Boosting*), `raw` (`4,5638`), `exact_dedup` (`4,5741`), dan `feature_consolidated` (`4,5410`) tidak berbeda signifikan (`p_Holm = 1,0000`), sedangkan pada *Paired Holdout* (model pemenang CatBoost) kedua rezim bersih (`3,5307` & `3,5464 MPa`) mengungguli `raw` (`3,6126 MPa`). Interval Conformal `±5,86 MPa` (`q = 5,8564 MPa`) mencapai cakupan marginal tepat `90,0%` pada uji holdout, dengan rincian per umur: `100,00%` di `91–365` hari namun `85,11%` (`80/94`) di fase kritis `8–28` hari. |
 | **5** | **Mengapa Permutation menyorot `age` & `cement`, sementara TreeSHAP menyorot `w_b_ratio` & `log_age`?** | Model memakai 8 fitur asli + 3 fitur rekayasa (`w_c_ratio`, `w_b_ratio`, `log_age = ln(1+age)`) = **11 input**. TreeSHAP mengukur atribusi langsung pada ke-11 fitur di pohon sehingga fitur rasio fisik `w_b_ratio` (`5,48 MPa`) & `log_age` (`4,59 MPa`) teratas. Permutation mengacak kolom mentah *sebelum* fitur turunan dihitung ulang, sehingga pengacakan `age` (`11,31 MPa`) & `cement` (`11,20 MPa`) memutus kontribusi kolom asal sekaligus fitur turunannya. |
-| **6** | **Apakah sistem ini sudah siap didemokan secara langsung?** | Ya, sistem sudah *full-stack* dengan backend **FastAPI** (`GET /api/health`, `GET /api/report`, `POST /api/predict`, `GET /api/download/{filename}`) dan frontend **BETONIQ** 4 tab yang berjalan luring 100% dengan font lokal `/static/fonts/`. Seluruh 27 pengujian otomatis lulus: 16 Pytest (`pytest -v`), 6 Node frontend (`node --test tests/frontend.test.cjs`), dan 5 Playwright Chromium (`npm run test:browser`). |
+| **6** | **Apakah sistem ini sudah siap didemokan secara langsung?** | Ya, sistem sudah *full-stack* dengan backend **FastAPI** (`GET /api/health`, `GET /api/report`, `POST /api/predict`, `GET /api/download/{filename}`) dan frontend **BETONIQ** 4 tab yang berjalan luring 100% dengan font lokal `/static/fonts/`. Seluruh 27 pengujian otomatis lulus: 18 Pytest (`pytest -v`), 6 Node frontend (`node --test tests/frontend.test.cjs`), dan 5 Playwright Chromium (`npm run test:browser`). |
 
 ---
 

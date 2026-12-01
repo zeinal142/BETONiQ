@@ -1,24 +1,3 @@
-# Inti eksperimen & pemodelan
-numpy
-pandas
-scikit-learn
-scipy
-xlrd
-openpyxl
-joblib
-matplotlib
-seaborn
-xgboost
-lightgbm
-catboost
-shap
-optuna
-# Website penelitian (API + halaman statis)
-fastapi
-uvicorn
-# Pengujian & notebook
-pytest
-httpx
-nbformat
-nbclient
-ipykernel
+# Dependensi untuk MENJALANKAN aplikasi (lokal maupun deploy).
+# Versi dikunci agar cocok dengan model di artifacts/models/bundle.joblib.
+-r requirements-prod.txt

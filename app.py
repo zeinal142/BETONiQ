@@ -613,5 +613,9 @@ app = create_app()
 if __name__ == "__main__":
     import uvicorn
 
+    # Lokal: hanya dapat diakses dari komputer sendiri (127.0.0.1).
+    # Docker/Render: Dockerfile mengatur HOST=0.0.0.0 agar dapat dijangkau dari luar kontainer.
+    host = os.getenv("HOST", "127.0.0.1").strip() or "127.0.0.1"
     port = _env_int("PORT", 7860, minimum=1)
-    uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False, proxy_headers=True)
+    logger.info("BETONIQ berjalan di http://%s:%s", host, port)
+    uvicorn.run("app:app", host=host, port=port, reload=False, proxy_headers=True)

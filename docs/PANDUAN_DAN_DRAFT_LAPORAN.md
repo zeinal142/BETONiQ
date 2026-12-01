@@ -13,7 +13,7 @@
 | `app.py` | Backend FastAPI + peladen antarmuka laboratorium interaktif (**4 tab navigasi**: `Dashboard`, `Lab Prediksi` dengan input tunggal & sub-panel `03 / BATCH PROCESSING` hingga 500 baris, `Studi Duplikat`, dan `Metode & Data`, serta REST API `/api/health`, `/api/report`, `/api/predict`, `/api/download/{filename}`) |
 | `static/index.html`, `static/style.css`, `static/app.js`, `static/fonts/` | Antarmuka web **BETONIQ** bergaya laboratorium ilmiah & rekayasa sipil (font lokal tanpa CDN eksternal, responsif desktop & mobile) |
 | `utils.py` | Pustaka bersama untuk pemuatan dataset, rekayasa fitur fisik-kimia beton (`w_c_ratio`, `w_b_ratio`, `log_age` = $\ln(1+\text{age})$), pengelompokan umur (`1–7`, `8–28`, `29–90`, `91–365` hari), pemisahan grup `x_group`, deteksi *Out-of-Domain* (`w/b < 0,22` atau `> 0,90`), serta statistik Nadeau–Bengio & Bootstrap CI |
-| `tests/` | Suite pengujian otomatis: `pytest -v` (16 unit test mencakup bebas kebocoran grup `x_group`, artefak eksperimen, metodologi statistik, dan API), `node --test tests/frontend.test.cjs` (6 tes JS frontend), dan `node --test --test-concurrency=1 tests/browser.test.cjs` (5 tes browser E2E) |
+| `tests/` | Suite pengujian otomatis: `pytest -v` (18 unit test mencakup bebas kebocoran grup `x_group`, artefak eksperimen, metodologi statistik, dan API), `node --test tests/frontend.test.cjs` (7 tes JS frontend), dan `node --test --test-concurrency=1 tests/browser.test.cjs` (5 tes browser E2E) |
 | `data/Concrete_Data.xls` | Dataset primer UCI Machine Learning Repository (*Concrete Compressive Strength*, $N = 1.030$, I-Cheng Yeh, 1998) |
 | `artifacts/results/report.json` | Laporan terstruktur seluruh hasil eksperimen, uji statistik, prediksi uji, metrik per kelompok umur, dan 16 tautan artefak CSV |
 | `artifacts/models/bundle.joblib` | Bundel produksi model pemenang (**CatBoost**) + kuantil konformal 90% ($q = 5{,}8564\text{ MPa}$) + rentang fitur OOD data latih |
@@ -30,7 +30,7 @@ bash setup_env.sh
 
 # Atau secara manual:
 python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt
+.venv/Scripts/pip install -r requirements-dev.txt
 ```
 
 ### 2. Menjalankan Ulang Pipeline Eksperimen & Pengujian
@@ -38,7 +38,7 @@ python -m venv .venv
 # Menjalankan eksperimen lengkap dan memperbarui seluruh artefak
 .venv/Scripts/python experiment.py
 
-# Menjalankan seluruh pengujian backend (16/16 passed) & JS frontend (6/6 passed)
+# Menjalankan seluruh pengujian backend (18/18 passed) & JS frontend (7/7 passed)
 .venv/Scripts/pytest -v
 node --test tests/frontend.test.cjs
 ```
